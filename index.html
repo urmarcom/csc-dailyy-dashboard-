@@ -1834,6 +1834,355 @@ html[data-theme="dark"] #app-personalized{
   body.qx2-print #app-quadx2 .card2,body.qx2-print #app-quadx2 .card2 *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800;900&family=Noto+Sans+SC:wght@500;600;700;800;900&display=swap">
+<style>
+/* ===================== TRIAL — Modern editorial · premium medical (scoped to #app-trial) ===================== */
+#app-trial{
+  --y:#FDC600; --y-soft:rgba(253,198,0,.16); --paper:#F5F4EF; --card:#FFFFFF; --ink:#141414; --ink2:#55565A; --ink3:#8E8F93;
+  --line:#E3E1D9; --char:#141414; --char2:#1E1E1E; --dt1:#EDEBE4; --dt2:#A3A19A; --dline:#2E2E2E;
+  --sans:"Futura LT Pan","Futura LT","Futura PT","Futura","Jost","Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:var(--sans);
+  background:var(--paper); color:var(--ink); min-height:100vh; position:relative; font-family:var(--sans);
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+#app-trial *{box-sizing:border-box;}
+#app-trial button{font-family:inherit;cursor:pointer;border-radius:0;filter:none;color:inherit;margin:0;}
+#app-trial h1,#app-trial h3{margin:0;}
+#app-trial p,#app-trial ul,#app-trial ol,#app-trial dl,#app-trial dd,#app-trial blockquote{margin:0;padding:0;list-style:none;}
+#app-trial .tr-in{max-width:1100px;margin:0 auto;padding:0 32px;}
+#app-trial .tr-x{padding:88px 0 84px;position:relative;}
+
+/* language toggle */
+#app-trial .tr-lang{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;flex:none;}
+#app-trial .tr-lang button{background:transparent;border:0;padding:5px 14px;font-size:12px;font-weight:700;line-height:1.4;color:var(--ink);}
+#app-trial .tr-lang button.cur{background:var(--ink);color:var(--y);}
+
+/* ---------- section header (editorial) ---------- */
+#app-trial .tr-sh{margin-bottom:44px;max-width:760px;}
+#app-trial .tr-kk{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);}
+#app-trial .tr-kk span{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:0;color:var(--ink);padding-right:12px;border-right:2px solid var(--y);}
+#app-trial .tr-sh h3{font-family:var(--serif);font-size:clamp(30px,4.4vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin-top:14px;}
+#app-trial .tr-sh p{font-size:16px;color:var(--ink2);margin-top:10px;}
+
+/* ---------- TOP ---------- */
+#app-trial .tr-top{padding:36px 0 72px;overflow:hidden;}
+#app-trial .tr-top:before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(253,198,0,.22),rgba(253,198,0,0) 70%);pointer-events:none;}
+#app-trial .tr-q2top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;}
+#app-trial .tr-kick{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--ink2);display:flex;gap:10px;align-items:center;}
+#app-trial .tr-kick i{font-style:normal;background:var(--ink);color:var(--y);border-radius:999px;padding:2px 9px;letter-spacing:.12em;}
+#app-trial .tr-hero{display:flex;align-items:flex-end;gap:36px;flex-wrap:wrap;margin-top:26px;position:relative;}
+#app-trial .tr-brand{font-family:var(--serif);font-size:clamp(64px,10vw,124px);font-weight:700;line-height:.86;letter-spacing:-.045em;}
+#app-trial .tr-brand span{color:var(--y);}
+#app-trial .tr-hl{padding-bottom:8px;max-width:440px;}
+#app-trial .tr-one{font-size:clamp(18px,2.2vw,22px);font-weight:700;line-height:1.4;}
+#app-trial .tr-lead{color:var(--ink2);margin-top:6px;}
+#app-trial .tr-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px;position:relative;}
+#app-trial .tr-sys{position:relative;text-align:left;border-radius:22px;padding:30px 30px 26px;display:flex;flex-direction:column;gap:2px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;}
+#app-trial .tr-sys:hover{transform:translateY(-6px);}
+#app-trial .tr-sys.bb{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -18px rgba(0,0,0,.18);}
+#app-trial .tr-sys.bb:hover{box-shadow:0 2px 4px rgba(0,0,0,.05),0 26px 50px -24px rgba(0,0,0,.28);}
+#app-trial .tr-sys.qx{background:var(--char);color:var(--dt1);border:1px solid #000;box-shadow:0 18px 44px -20px rgba(0,0,0,.55);}
+#app-trial .tr-sys.qx:hover{box-shadow:0 30px 60px -24px rgba(0,0,0,.6),0 0 0 1px rgba(253,198,0,.35);}
+#app-trial .tr-sys-h{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#app-trial .tr-nm{font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.05;}
+#app-trial .tr-badge{flex:none;font-size:13px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 12px;}
+#app-trial .bb .tr-badge{border:1.5px solid var(--ink);}
+#app-trial .qx .tr-badge{background:var(--y);color:#111;}
+#app-trial .tr-pos{font-size:15px;font-weight:600;margin-top:8px;}
+#app-trial .tr-tag{font-size:13px;letter-spacing:.04em;opacity:.6;}
+#app-trial .tr-dia{display:block;margin:10px auto 6px;width:100%;max-width:360px;}
+#app-trial .tr-pr{display:flex;flex-direction:column;margin-top:auto;}
+#app-trial .tr-pr span{font-size:14px;font-weight:600;}
+#app-trial .tr-pr b{font-family:var(--serif);font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:-.02em;}
+#app-trial .qx .tr-pr b{color:var(--y);}
+#app-trial .tr-pr small{font-size:12px;opacity:.6;}
+#app-trial .tr-go{position:absolute;right:28px;bottom:28px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center;}
+#app-trial .tr-go i{font-style:normal;display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;transition:transform .3s;}
+#app-trial .bb .tr-go i{background:var(--ink);color:var(--y);}
+#app-trial .qx .tr-go i{background:var(--y);color:#111;}
+#app-trial .tr-sys:hover .tr-go i{transform:translateX(4px);}
+#app-trial .tr-same{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px;}
+#app-trial .tr-same li{font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 14px;}
+#app-trial .tr-same li:before{content:"✓";color:#B48A00;font-weight:800;margin-right:8px;}
+
+/* ---------- diagrams ---------- */
+#app-trial svg text{font-family:var(--sans);text-anchor:middle;}
+#app-trial .tr-venn .c{stroke:#141414;stroke-width:1.6;transition:transform .35s cubic-bezier(.2,.7,.2,1),fill .25s;transform-box:fill-box;transform-origin:center;}
+#app-trial .tr-venn .c.break{fill:rgba(255,255,255,.75);}
+#app-trial .tr-venn .c.boost{fill:rgba(253,198,0,.55);mix-blend-mode:multiply;}
+#app-trial .tr-venn .n{font-size:15px;font-weight:800;letter-spacing:.08em;fill:#141414;}
+#app-trial .tr-venn .s{font-size:11.5px;font-weight:600;fill:#6B6B6B;}
+#app-trial .tr-venn .core{font-family:var(--serif);font-size:24px;font-weight:700;fill:#141414;}
+#app-trial .tr-orbit .ring{fill:none;stroke:rgba(253,198,0,.4);stroke-width:1.2;stroke-dasharray:3 6;}
+#app-trial .tr-orbit .spokes line{stroke:rgba(253,198,0,.45);stroke-width:1.2;}
+#app-trial .tr-orbit .c{fill:#1E1E1E;stroke:var(--y);stroke-width:1.4;transition:transform .35s cubic-bezier(.2,.7,.2,1),fill .25s;transform-box:fill-box;transform-origin:center;}
+#app-trial .tr-orbit .n{font-size:12.5px;font-weight:800;letter-spacing:.08em;fill:#EDEBE4;}
+#app-trial .tr-orbit .s{font-size:11px;font-weight:600;fill:#A3A19A;}
+#app-trial .tr-orbit .i{font-family:var(--serif);font-size:12px;font-weight:600;fill:var(--y);}
+#app-trial .tr-orbit .core{fill:var(--y);}
+#app-trial .tr-orbit .cn{font-family:var(--serif);font-size:24px;font-weight:700;fill:#111;}
+#app-trial .tr-orbit .cs{font-size:8.5px;font-weight:800;letter-spacing:.12em;fill:#111;}
+#app-trial .tr-node{cursor:pointer;outline:none;}
+#app-trial .tr-node:hover .c,#app-trial .tr-node:focus .c{transform:scale(1.05);}
+#app-trial .tr-orbit .tr-node:hover .c,#app-trial .tr-orbit .c.on{fill:#2A2610;}
+#app-trial .tr-venn .c.on{stroke-width:3;}
+#app-trial .tr-sys .tr-node{cursor:inherit;}
+#app-trial .tr-orbit .core{animation:trPulse 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+@keyframes trPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#app-trial .tr-orbit .core{animation:none;}}
+
+/* ---------- sticky nav ---------- */
+#app-trial .tr-nav{position:sticky;top:54px;z-index:20;background:rgba(245,244,239,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+#app-trial .tr-nav .tr-in{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:9px;padding-bottom:9px;}
+#app-trial .tr-nav .tr-in::-webkit-scrollbar{display:none;}
+#app-trial .tr-nav button[data-tr-go]{flex:none;background:transparent;border:0;border-radius:999px;padding:7px 15px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink2);transition:background .2s,color .2s;}
+#app-trial .tr-nav button[data-tr-go]:hover{color:var(--ink);background:rgba(0,0,0,.05);}
+#app-trial .tr-nav button[data-tr-go].cur{background:var(--ink);color:#fff;}
+#app-trial .tr-nav button[data-tr-go].cur:after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--y);margin-left:8px;vertical-align:middle;}
+#app-trial .tr-nav .tr-lang{margin-left:auto;}
+
+/* ---------- shared two-column with diagram ---------- */
+#app-trial .tr-2col{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;}
+#app-trial .tr-2col.rev{grid-template-columns:1.1fr .9fr;}
+#app-trial .tr-2col.rev > :first-child{order:2;}
+#app-trial .tr-dwrap{text-align:center;}
+#app-trial .tr-dwrap svg{width:100%;max-width:420px;}
+#app-trial .tr-hint{font-size:12px;color:var(--ink3);margin-top:6px;}
+#app-trial .tr-key{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);font-weight:600;line-height:1.35;margin-bottom:22px;}
+
+/* dimension list — hairline editorial rows */
+#app-trial .tr-dl{border-top:1px solid var(--line);}
+#app-trial .tr-dl li{border-bottom:1px solid var(--line);transition:background .2s;}
+#app-trial .tr-dl li.on{background:rgba(253,198,0,.08);}
+#app-trial .tr-dh{width:100%;background:transparent;border:0;display:grid;grid-template-columns:42px 1fr 28px;align-items:center;gap:6px 14px;padding:18px 10px 18px 4px;text-align:left;}
+#app-trial .tr-dn{font-family:var(--serif);font-size:18px;font-weight:600;color:#B48A00;}
+#app-trial .tr-dk b{font-size:17px;font-weight:800;letter-spacing:.08em;}
+#app-trial .tr-dk span{font-size:14px;color:var(--ink2);margin-left:10px;}
+#app-trial .tr-dw{grid-column:2;grid-row:2;font-size:14.5px;color:var(--ink2);}
+#app-trial .tr-dh i{grid-column:3;grid-row:1 / span 2;font-style:normal;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink2);transition:transform .3s,background .2s;}
+#app-trial .tr-dh:hover i{background:var(--ink);color:var(--y);border-color:var(--ink);transform:rotate(90deg);}
+#app-trial .tr-dl li.on .tr-dh i{background:var(--y);border-color:var(--y);color:#111;}
+#app-trial .tr-db{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;padding:0 14px 20px 60px;}
+#app-trial .tr-db p{font-size:15px;line-height:1.65;}
+#app-trial .tr-db small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink3);margin-bottom:3px;text-transform:uppercase;}
+#app-trial .tr-tr{grid-column:1 / span 2;display:flex;align-items:baseline;gap:12px;}
+#app-trial .tr-tr small{display:inline !important;margin:0 !important;}
+#app-trial .tr-tr b{font-family:var(--serif);font-size:20px;font-weight:600;border-bottom:3px solid var(--y);}
+#app-trial .tr-chip{display:inline-flex;align-items:center;gap:8px;margin-top:22px;border:1px dashed #C9C6BB;border-radius:999px;padding:8px 16px;font-size:14px;color:var(--ink2);}
+#app-trial .tr-price{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-top:26px;}
+#app-trial .tr-np{font-size:14px;color:var(--ink3);padding-bottom:8px;}
+#app-trial .tr-fp{display:flex;flex-direction:column;font-size:14px;font-weight:600;}
+#app-trial .tr-fp small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);}
+#app-trial .tr-fp b{font-family:var(--serif);font-size:clamp(34px,4.4vw,48px);font-weight:700;line-height:1;letter-spacing:-.02em;}
+#app-trial .tr-fp b:after{content:"";display:block;height:6px;background:var(--y);margin-top:4px;border-radius:3px;}
+
+/* ---------- QUAD-X section: black feature ---------- */
+#app-trial .tr-qxx{background:var(--char);color:var(--dt1);}
+#app-trial .tr-qxx .tr-kk{color:var(--dt2);}
+#app-trial .tr-qxx .tr-kk span{color:var(--dt1);}
+#app-trial .tr-qxx .tr-sh p{color:var(--dt2);}
+#app-trial .tr-notone{margin:-12px 0 48px;display:flex;flex-direction:column;gap:6px;}
+#app-trial .tr-notone s{font-size:clamp(16px,2vw,20px);color:#6E6C66;font-weight:600;}
+#app-trial .tr-notone b{font-family:var(--serif);font-size:clamp(26px,3.6vw,40px);font-weight:600;line-height:1.2;color:var(--dt1);}
+#app-trial .tr-qxx .tr-notone b:after{content:"";display:block;width:64px;height:4px;background:var(--y);margin-top:14px;border-radius:2px;}
+#app-trial .tr-qxx .tr-dl,#app-trial .tr-qxx .tr-dl li{border-color:var(--dline);}
+#app-trial .tr-qxx .tr-dl li.on{background:rgba(253,198,0,.07);}
+#app-trial .tr-qxx .tr-dn{color:var(--y);}
+#app-trial .tr-qxx .tr-dk span,#app-trial .tr-qxx .tr-dw{color:var(--dt2);}
+#app-trial .tr-qxx .tr-dh i{border-color:#3A3A3A;color:var(--dt2);}
+#app-trial .tr-qxx .tr-dh:hover i{background:var(--y);color:#111;border-color:var(--y);}
+#app-trial .tr-qxx .tr-db small{color:#77756F;}
+#app-trial .tr-qxx .tr-chip{border-color:#3E3E3E;color:var(--dt2);}
+#app-trial .tr-qxx .tr-np{color:#77756F;}
+#app-trial .tr-qxx .tr-fp small{color:#77756F;}
+#app-trial .tr-qxx .tr-fp b{color:var(--y);}
+#app-trial .tr-qxx .tr-fp b:after{background:rgba(253,198,0,.3);}
+#app-trial .tr-qxx .tr-hint{color:#6E6C66;}
+
+/* ---------- communication scripts: white cards, dark text ---------- */
+#app-trial .tr-say{margin-top:56px;}
+#app-trial .tr-st{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+#app-trial .tr-st:before{content:"";width:22px;height:2px;background:var(--y);}
+#app-trial .tr-say.on-dark .tr-st{color:var(--dt1);}
+#app-trial .tr-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+#app-trial .tr-bub{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:26px 26px 20px;display:flex;flex-direction:column;gap:18px;transition:transform .25s,box-shadow .25s;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+#app-trial .tr-bub:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(0,0,0,.25);}
+#app-trial .tr-say.on-dark .tr-bub{background:#F5F4EF;border-color:#F5F4EF;}
+#app-trial .tr-lg{position:absolute;top:16px;right:18px;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--ink3);}
+#app-trial .tr-bub p{font-size:15.5px;line-height:1.8;white-space:pre-line;padding-right:26px;}
+#app-trial .tr-cp{align-self:flex-start;margin-top:auto;background:transparent;color:var(--ink);border:1px solid #CFCCC2;padding:7px 16px;font-weight:600;font-size:13px;border-radius:999px;transition:all .2s;}
+#app-trial .tr-cp:hover{background:var(--ink);color:var(--y);border-color:var(--ink);}
+#app-trial .tr-cp.ok{background:#1F7A44;color:#fff;border-color:#1F7A44;}
+
+/* ---------- 2B vs 4B ---------- */
+#app-trial .tr-tracks{display:flex;flex-direction:column;gap:14px;}
+#app-trial .tr-track{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:20px;border-radius:20px;padding:22px 28px;}
+#app-trial .tr-track.bb{background:var(--card);border:1px solid var(--line);}
+#app-trial .tr-track.qx{background:var(--char);color:var(--dt1);}
+#app-trial .tr-tn{font-family:var(--serif);font-size:24px;font-weight:700;}
+#app-trial .tr-dots{display:flex;align-items:flex-start;}
+#app-trial .tr-dot{display:flex;flex-direction:column;align-items:center;text-align:center;width:120px;flex:none;}
+#app-trial .tr-dot i{width:26px;height:26px;border-radius:50%;border:1.5px dashed #BDBAAF;margin-bottom:8px;transition:transform .3s;}
+#app-trial .tr-dot.on i{background:var(--y);border:2px solid var(--y);box-shadow:0 0 0 6px rgba(253,198,0,.18);}
+#app-trial .tr-dot:hover i{transform:scale(1.15);}
+#app-trial .tr-dot b{font-size:12.5px;font-weight:800;letter-spacing:.08em;}
+#app-trial .tr-dot small{font-size:12px;opacity:.65;}
+#app-trial .tr-dot:not(.on){opacity:.45;}
+#app-trial .tr-ln{flex:1;height:2px;background:#DAD7CD;margin-top:12px;min-width:10px;}
+#app-trial .tr-track.qx .tr-ln{background:rgba(253,198,0,.45);}
+#app-trial .tr-defs{margin-top:40px;border-top:2px solid var(--ink);}
+#app-trial .tr-dr{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:20px;padding:18px 4px;border-bottom:1px solid var(--line);}
+#app-trial .tr-dr.hd{padding:12px 4px;}
+#app-trial .tr-dr.hd dd{font-size:12px;font-weight:800;letter-spacing:.14em;}
+#app-trial .tr-dr.hd dd.q{color:#B48A00;}
+#app-trial .tr-dr dt{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;}
+#app-trial .tr-dr dd{font-size:16px;font-weight:600;}
+#app-trial .tr-rules{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:18px;margin-top:40px;}
+#app-trial .tr-rule{display:flex;gap:12px;font-size:15.5px;line-height:1.6;padding:20px 0 0;border-top:2px solid #D5D2C8;}
+#app-trial .tr-rule i{font-style:normal;font-weight:800;}
+#app-trial .tr-rule.no{color:var(--ink3);}
+#app-trial .tr-rule.no span{text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25);}
+#app-trial .tr-rule.no i{color:#B5483F;}
+#app-trial .tr-rule.ok{border-top-color:var(--y);font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);}
+#app-trial .tr-rule.ok i{font-family:var(--sans);color:#B48A00;}
+
+/* ---------- how to recommend: charcoal feature with a scale ---------- */
+#app-trial .tr-recx{background:var(--char2);color:var(--dt1);}
+#app-trial .tr-recx .tr-kk{color:var(--dt2);}
+#app-trial .tr-recx .tr-kk span{color:var(--dt1);}
+#app-trial .tr-recx .tr-sh p{color:var(--dt2);}
+#app-trial .tr-scale{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0 0 22px;}
+#app-trial .tr-scale span{font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.2vw,24px);display:flex;align-items:center;gap:12px;}
+#app-trial .tr-scale .r{justify-content:flex-end;}
+#app-trial .tr-scale b{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font-size:14px;font-weight:800;}
+#app-trial .tr-scale .l b{background:#F5F4EF;color:#141414;}
+#app-trial .tr-scale .r b{background:var(--y);color:#111;}
+#app-trial .tr-scale .m{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--dt2);border:1px solid #3A3A3A;padding:6px 16px;border-radius:999px;}
+#app-trial .tr-sp{position:relative;display:grid;grid-template-columns:1fr 230px 1fr;align-items:center;gap:22px;padding:12px 0;}
+#app-trial .tr-sp:before{content:"";position:absolute;left:6%;right:6%;top:50%;height:1px;background:linear-gradient(90deg,rgba(245,244,239,.4),rgba(255,255,255,.08) 40%,rgba(255,255,255,.08) 60%,rgba(253,198,0,.5));}
+#app-trial .tr-sq{position:relative;z-index:1;padding:16px 20px;font-size:clamp(15px,1.8vw,17px);font-weight:600;line-height:1.5;border-radius:18px;transition:transform .25s;}
+#app-trial .tr-sq:hover{transform:translateY(-2px);}
+#app-trial .tr-sq small{display:none;font-size:10px;font-weight:700;letter-spacing:.12em;opacity:.6;margin-bottom:4px;}
+#app-trial .tr-sq.l{background:#F5F4EF;color:#141414;border-bottom-left-radius:4px;}
+#app-trial .tr-sq.r{background:#000;color:var(--dt1);border:1px solid rgba(253,198,0,.55);border-bottom-right-radius:4px;text-align:right;}
+#app-trial .tr-sc{position:relative;z-index:1;text-align:center;padding:6px 4px;}
+#app-trial .tr-sc i{display:inline-flex;align-items:center;justify-content:center;font-style:normal;width:34px;height:34px;border-radius:50%;border:1px solid rgba(253,198,0,.6);color:var(--y);font-family:var(--serif);font-size:13px;font-weight:600;background:var(--char2);}
+#app-trial .tr-sc b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-top:6px;}
+#app-trial .tr-sc span{display:block;font-size:13px;color:var(--dt2);margin-top:2px;}
+#app-trial .tr-pain{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:44px;padding-top:26px;border-top:1px solid #333;}
+#app-trial .tr-pain i{font-style:normal;font-family:var(--serif);font-size:15px;font-weight:600;color:var(--y);}
+#app-trial .tr-pain b{font-family:var(--serif);font-size:22px;font-weight:600;}
+#app-trial .tr-pain span{font-size:clamp(15px,1.8vw,17px);color:var(--dt2);}
+#app-trial .tr-obj{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;margin-top:24px;background:#F5F4EF;color:#141414;border-radius:22px;padding:34px;}
+#app-trial .tr-os{font-family:var(--serif);font-size:clamp(34px,4.6vw,56px);font-weight:900;font-style:normal;line-height:1.05;color:#141414;}
+#app-trial .tr-os:after{content:"";display:block;width:56px;height:5px;background:var(--y);border-radius:3px;margin-top:18px;}
+#app-trial .tr-ow,#app-trial .tr-oa{display:flex;gap:12px;align-items:baseline;font-size:16px;font-weight:600;}
+#app-trial .tr-ow{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25);}
+#app-trial .tr-ow i,#app-trial .tr-oa i{font-style:normal;font-weight:800;text-decoration:none;}
+#app-trial .tr-ow i{color:#B5483F;}
+#app-trial .tr-oa{margin-top:14px;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.45;}
+#app-trial .tr-oa i{font-family:var(--sans);color:#B48A00;}
+#app-trial .tr-ofork{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+#app-trial .tr-ofork div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .25s,box-shadow .25s;}
+#app-trial .tr-ofork div:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(0,0,0,.3);}
+#app-trial .tr-ofork b{display:block;font-size:14px;font-weight:800;margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid var(--y);}
+#app-trial .tr-ofork span{font-size:15px;line-height:1.6;color:var(--ink2);}
+#app-trial .tr-foot{margin-top:22px;font-size:14px;color:var(--dt2);}
+
+/* ---------- scripts section (light) ---------- */
+#app-trial .tr-sayx .tr-say:first-of-type{margin-top:0;}
+
+#app-trial .tr-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;font-weight:600;font-size:14px;padding:10px 22px;z-index:999;box-shadow:0 12px 30px rgba(0,0,0,.3);}
+#app-trial .tr-toast:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--y);margin-right:10px;}
+#app-trial .tr-toast[hidden]{display:none;}
+
+
+/* ---------- typography: bold, geometric, structured (Futura / Jost + 思源黑体 Noto Sans SC) ---------- */
+#app-trial{font-weight:500;letter-spacing:.005em;}
+#app-trial *{font-style:normal;}
+#app-trial .tr-brand{font-weight:900;letter-spacing:-.02em;}
+#app-trial .tr-one{font-weight:700;}
+#app-trial .tr-sh h3{font-weight:800;letter-spacing:-.01em;line-height:1.15;}
+#app-trial .tr-kk{font-weight:700;}
+#app-trial .tr-kk span{font-weight:800;font-size:15px;}
+#app-trial .tr-nm{font-weight:800;letter-spacing:-.01em;}
+#app-trial .tr-pos{font-weight:600;}
+#app-trial .tr-tag{font-weight:500;}
+#app-trial .tr-badge{font-weight:800;}
+#app-trial .tr-pr b{font-weight:900;letter-spacing:-.01em;}
+#app-trial .tr-fp b{font-weight:900;letter-spacing:-.01em;}
+#app-trial .tr-tr b{font-weight:800;}
+#app-trial .tr-key{font-weight:700;}
+#app-trial .tr-dn{font-weight:800;font-size:17px;}
+#app-trial .tr-dk b{font-weight:800;}
+#app-trial .tr-dk span,#app-trial .tr-dw,#app-trial .tr-db p{font-weight:500;}
+#app-trial .tr-notone b{font-weight:800;}
+#app-trial .tr-notone s{font-weight:600;}
+#app-trial .tr-st{font-weight:700;}
+#app-trial .tr-bub p{font-weight:500;}
+#app-trial .tr-tn{font-weight:800;}
+#app-trial .tr-dot b{font-weight:800;}
+#app-trial .tr-dr dd{font-weight:600;}
+#app-trial .tr-rule.ok{font-weight:700;font-size:17px;}
+#app-trial .tr-scale span{font-weight:800;}
+#app-trial .tr-sc i{font-weight:800;}
+#app-trial .tr-sc b{font-weight:700;}
+#app-trial .tr-pain i{font-weight:800;}
+#app-trial .tr-pain b{font-weight:800;}
+#app-trial .tr-os{font-weight:900;letter-spacing:-.01em;}
+#app-trial .tr-oa{font-weight:700;font-size:18px;}
+#app-trial .tr-ofork b{font-weight:700;}
+#app-trial .tr-nav button[data-tr-go]{font-weight:600;}
+#app-trial svg text{font-family:var(--sans);}
+#app-trial .tr-venn .n,#app-trial .tr-orbit .n{font-weight:800;}
+#app-trial .tr-venn .s,#app-trial .tr-orbit .s{font-weight:500;}
+#app-trial .tr-venn .core,#app-trial .tr-orbit .cn{font-weight:900;}
+#app-trial .tr-orbit .i{font-weight:800;}
+#app-trial .tr-orbit .cs{font-weight:800;}
+
+@media (max-width:960px){
+  #app-trial .tr-2col,#app-trial .tr-2col.rev{grid-template-columns:1fr;gap:28px;}
+  #app-trial .tr-2col.rev > :first-child{order:0;}
+  #app-trial .tr-dwrap svg{max-width:340px;}
+  #app-trial .tr-pair{grid-template-columns:1fr;}
+  #app-trial .tr-rules{grid-template-columns:1fr;gap:12px;}
+  #app-trial .tr-sp{grid-template-columns:1fr 1fr;gap:12px;padding:20px 0;}
+  #app-trial .tr-sp:before{display:none;}
+  #app-trial .tr-sc{grid-column:1 / span 2;grid-row:1;}
+  #app-trial .tr-sq small{display:block;}
+  #app-trial .tr-sq.r{text-align:left;}
+  #app-trial .tr-scale .m{display:none;}
+  #app-trial .tr-obj{grid-template-columns:1fr;gap:16px;}
+  #app-trial .tr-track{grid-template-columns:1fr;gap:12px;}
+  #app-trial .tr-dot{width:auto;flex:1;}
+}
+@media (max-width:640px){
+  #app-trial .tr-in{padding:0 16px;}
+  #app-trial .tr-x{padding:60px 0 56px;}
+  #app-trial .tr-top{padding:28px 0 52px;}
+  #app-trial .tr-hero{gap:14px;margin-top:18px;}
+  #app-trial .tr-split{grid-template-columns:1fr;gap:16px;margin-top:30px;}
+  #app-trial .tr-sys{padding:24px 22px 22px;border-radius:18px;}
+  #app-trial .tr-go{right:22px;bottom:22px;}
+  #app-trial .tr-sh{margin-bottom:30px;}
+  #app-trial .tr-db{grid-template-columns:1fr;padding-left:50px;}
+  #app-trial .tr-tr{grid-column:auto;}
+  #app-trial .tr-dk span{display:block;margin:0;}
+  #app-trial .tr-track{padding:18px 16px;}
+  #app-trial .tr-dot b{font-size:10px;letter-spacing:.04em;}
+  #app-trial .tr-dot small{font-size:10.5px;}
+  #app-trial .tr-ln{display:none;}
+  #app-trial .tr-dr{grid-template-columns:1fr 1fr;gap:6px 14px;}
+  #app-trial .tr-dr dt{grid-column:1 / span 2;}
+  #app-trial .tr-dr.hd dt{display:none;}
+  #app-trial .tr-sq{font-size:14.5px;padding:13px 14px;}
+  #app-trial .tr-scale span{font-size:16px;white-space:nowrap;gap:8px;}
+  #app-trial .tr-scale b{width:36px;height:36px;font-size:12px;}
+  #app-trial .tr-obj{padding:24px 20px;border-radius:18px;}
+  #app-trial .tr-ofork{grid-template-columns:1fr;}
+  #app-trial .tr-bub{padding:22px 20px 18px;}
+}
+</style>
 </head>
 <body>
 <div class="hub-switcher" id="hub-switcher">
@@ -1843,6 +2192,7 @@ html[data-theme="dark"] #app-personalized{
   <button type="button" class="hub-switch-btn" data-hub-switch="testimonial">🖼️ Testimonial</button>
   <button type="button" class="hub-switch-btn" data-hub-switch="newleads">✨ New Leads</button>
   <button type="button" class="hub-switch-btn" data-hub-switch="quadx">🟨 QUAD-X™</button>
+  <button type="button" class="hub-switch-btn" data-hub-switch="trial">💎 TRIAL</button>
   <button type="button" class="hub-switch-btn" data-hub-switch="callmap">🧭 会问会答 Map</button>
   <button type="button" class="hub-switch-btn" data-hub-switch="whiteboard">🗒️ Whiteboard</button>
   <button type="button" class="hub-switch-btn" data-hub-switch="meeting">📋 Meeting Minutes</button>
@@ -1867,6 +2217,9 @@ html[data-theme="dark"] #app-personalized{
 <div id="qx-verbar"></div>
 <div id="app-quadx"></div>
 <div id="app-quadx2" hidden></div>
+</div>
+<div class="hub-pane" id="hub-pane-trial">
+<div id="app-trial"></div>
 </div>
 <div class="hub-pane" id="hub-pane-callmap">
 <div id="app-callmap"></div>
@@ -11953,6 +12306,287 @@ connect();
     if(window.pageYOffset > top) window.scrollTo(0, Math.max(0, top));
   });
   paint();
+})();
+</script>
+<script>
+/* TRIAL — BB PRIME (2B) vs QUAD-X™ (4B) */
+(function(){
+  "use strict";
+  /* ===================== TRIAL — content (中文 / English) ===================== */
+  var DIM = {
+    zh: {
+      BREAK:{ zh:"分解色素", what:"针对看得见的斑，分解色素", why:"这是她最在意、最看得见的部分" },
+      BARRIER:{ zh:"修护屏障", what:"修护皮肤屏障，让皮肤更稳定", why:"屏障弱，皮肤容易敏感、泛红，斑也比较容易反复" },
+      BUILD:{ zh:"从内重建", what:"从深层改善，重建健康的皮肤环境", why:"祛斑不只处理色素，更要改善容易形成斑的皮肤环境" },
+      BOOST:{ zh:"提升光泽", what:"改善暗沉，让整体肤色更透亮", why:"斑淡了，整张脸也要亮，她才觉得「变好看了」" }
+    },
+    en: {
+      BREAK:{ zh:"Break down pigments", what:"Targets visible pigmentation and breaks down pigments.", why:"This is what she cares about most — the spots she can see." },
+      BARRIER:{ zh:"Repair skin barrier", what:"Repairs the skin barrier so the skin is more stable.", why:"A weak barrier makes skin sensitive and red, and pigmentation more likely to recur." },
+      BUILD:{ zh:"Rebuild from within", what:"Improves the deeper skin and rebuilds a healthy skin environment.", why:"Treating pigmentation means improving the skin conditions that cause it, not only the pigment." },
+      BOOST:{ zh:"Enhance radiance", what:"Improves dullness for brighter, more radiant skin overall.", why:"When spots fade and the whole face glows, she feels she really looks better." }
+    }
+  };
+  var T = {};
+  T.zh = {
+    nav:{ top:"总览", bb:"BB PRIME", qx:"QUAD-X™", vs:"2B vs 4B", rec:"怎样推荐", say:"讲法" },
+    kick:"TRIAL · 首次体验", title:"TRIAL", one:"两套祛斑系统，维度不同，重点不同", lead:"先懂她的需要，再推荐适合她的系统",
+    more:"看详细", nett:"NETT", np:"原价", first:"首次体验",
+    bb:{ name:"BB PRIME", price:"RM413", npPrice:"RM2000", pos:"Pigmentation System", tag:"2 Dimensions. One System.", dims:["BREAK","BOOST"],
+         line:"两个维度：分解看得见的斑 + 提升整体光泽",
+         treat:{ BREAK:"Andy / Alex", BOOST:"Oxy / Renewal" }, treatLbl:"护理",
+         extra:"Pro Light：可选，按分行安排" },
+    qx:{ name:"QUAD-X™", price:"RM1313", npPrice:"RM6300", pos:"Advanced 4B Skin Pigmentation System", tag:"Four Dimensions. One System.", dims:["BREAK","BARRIER","BUILD","BOOST"],
+         big:"不是一个护理、一台机器或一个产品", big2:"是一套完整、系统化的祛斑方案",
+         note:"每个维度用什么护理，由医生根据皮肤状况安排" },
+    same:["两套都是祛斑系统","不是便宜版和贵版","差别在维度和重点"],
+    dimWhat:"做什么", dimWhy:"为什么重要", tapHint:"点一下看解释",
+    vs:{ word:"2B vs 4B", title:"一眼看懂差别", line:"一样的地方黄色，差别一看就知道",
+         rows:[ ["定位","Pigmentation System","Advanced 4B Skin Pigmentation System"],
+                ["重点","看得见的斑 + 整体光泽","色素 + 屏障 + 深层重建 + 肤质，全面系统地处理"],
+                ["首次体验","RM413 NETT（原价 RM2000）","RM1313 NETT（原价 RM6300）"] ],
+         dont:[ ["✕","「太贵的话，我们有便宜一点的 BB PRIME」"],["✕","「QUAD-X™ 就是多做几样机器」"],["✓","「两套都是祛斑系统，只是维度和重点不一样 我先了解你的皮肤，再帮你看哪一套适合你」"] ] },
+    rec:{ word:"怎样推荐", title:"先懂她，再推荐", line:"用 QUAD-X™ 咨询流程问清楚，再看她比较需要哪一套",
+          colA:"比较偏向 BB PRIME", colB:"比较偏向 QUAD-X™", listen:"听她怎样讲 👂",
+          rows:[ ["01","斑的问题","你的斑是一点点，还是一片片？多久了？","主要是几粒斑，皮肤有点暗","一片片的，好几种都有，淡了又回来"],
+                 ["02","之前做过什么","之前做过什么？有没有反黑、反弹？","我是第一次处理斑","做了很多次都没效，还反黑过"],
+                 ["＋","现在的皮肤","皮肤容易敏感、泛红、干吗？","我皮肤还 OK，就是想亮一点","我皮肤很敏感，很容易红"],
+                 ["03","她的期望","斑淡了之后，对你最大的不同是什么？","先把看得见的斑弄淡就好","我想一次弄好，不想再反反复复"] ],
+          pain:["04","她的卡点","卡点不是用来选便宜的那套，是告诉你要讲清楚什么"],
+          obj:{ say:"太贵了……", wrong:"马上换便宜的那套", ask:"「你主要是担心预算，还是还不确定效果适不适合你？」",
+                a:["还不确定效果 / 价值","讲清楚每个维度对她的斑有什么帮助，再给她看真实案例"],
+                b:["真的是预算","回到她的需要：如果她主要想处理看得见的斑和暗沉，BB PRIME 本身就是适合她的系统"] },
+          foot:"这是帮你思考的方向，不是公式 最终方案由医生面诊后决定" },
+    say:{ word:"讲法", title:"跟顾客这样讲", line:"按一下就复制，直接贴到 WhatsApp", cz:"复制中文", ce:"Copy English", copied:"已复制 ✓",
+          items:[ ["BB PRIME","我们的 BB PRIME 是结合两个维度的祛斑系统哦～ 除了帮助你淡化脸上的斑，也会改善皮肤暗沉的问题，让整体肤色看起来更加均匀透亮","Our BB PRIME is a pigmentation system that works in two ways ya~ It helps to fade your pigmentation and improve dull skin, so your overall skin tone looks brighter and more even."],
+                  ["QUAD-X™","其实祛斑不只是把脸上看得见的斑淡化哦，更重要的是改善皮肤为什么容易长斑\n\n所以我们的 QUAD-X™ 是结合四个维度的祛斑系统，除了淡化色斑，也会帮助修护皮肤屏障、从内改善皮肤状况，让皮肤整体更加健康透亮","Actually, treating pigmentation is not just about fading the spots you can see. It's also important to understand why your skin is prone to pigmentation.\n\nThat's why our QUAD-X™ combines four dimensions to help fade pigmentation, repair your skin barrier, improve your skin from within and make your skin look healthier and brighter."],
+                  ["她问：两套有什么不同？","其实两个都是我们的祛斑系统哦～ 只是针对的皮肤问题和改善的层面不一样\n\nBB PRIME 主要是帮助淡化色斑和提亮肤色，而 QUAD-X™ 会更加全面，除了淡化色斑和提亮肤色，也会修护皮肤屏障，从内改善皮肤容易长斑的问题\n\n我可以先了解一下你的皮肤状况，再看看哪一个系统会比较适合你 😊","Both are our pigmentation systems ya~ The main difference is how they work on your skin.\n\nBB PRIME mainly focuses on fading pigmentation and brightening your skin, while QUAD-X™ takes a more complete approach by also repairing your skin barrier and improving your skin from within to address the conditions that make pigmentation easier to form.\n\nLet me understand your skin condition first, then I can recommend which system would suit you better 😊"] ] }
+  };
+  T.en = {
+    nav:{ top:"Overview", bb:"BB PRIME", qx:"QUAD-X™", vs:"2B vs 4B", rec:"How to recommend", say:"What to say" },
+    kick:"TRIAL · FIRST TRIAL", title:"TRIAL", one:"Two pigmentation systems — different dimensions, different focus.", lead:"Understand her needs first, then recommend the system that fits her.",
+    more:"Details", nett:"NETT", np:"Normal price", first:"First trial",
+    bb:{ name:"BB PRIME", price:"RM413", npPrice:"RM2000", pos:"Pigmentation System", tag:"2 Dimensions. One System.", dims:["BREAK","BOOST"],
+         line:"Two dimensions: break down visible spots + boost overall radiance.",
+         treat:{ BREAK:"Andy / Alex", BOOST:"Oxy / Renewal" }, treatLbl:"Treatment",
+         extra:"Pro Light: optional, depending on outlet arrangements" },
+    qx:{ name:"QUAD-X™", price:"RM1313", npPrice:"RM6300", pos:"Advanced 4B Skin Pigmentation System", tag:"Four Dimensions. One System.", dims:["BREAK","BARRIER","BUILD","BOOST"],
+         big:"Not a single treatment, machine or product", big2:"A complete, systematic pigmentation solution",
+         note:"The doctor decides the treatment for each dimension based on her skin condition." },
+    same:["Both are pigmentation systems","Not a cheap vs expensive version","The difference: dimensions and focus"],
+    dimWhat:"What it does", dimWhy:"Why it matters", tapHint:"Tap to see why",
+    vs:{ word:"2B vs 4B", title:"The difference at a glance", line:"Yellow = included. The difference is obvious.",
+         rows:[ ["Positioning","Pigmentation System","Advanced 4B Skin Pigmentation System"],
+                ["Focus","Visible spots + overall radiance","Pigment + barrier + deep rebuild + skin quality, systematically"],
+                ["First trial","RM413 NETT (normal price RM2000)","RM1313 NETT (normal price RM6300)"] ],
+         dont:[ ["✕","\"If it's too expensive, we have the cheaper BB PRIME.\""],["✕","\"QUAD-X™ just means more machines.\""],["✓","\"Both are pigmentation systems with different dimensions and focus. Let me understand your skin first, then help you see which one suits you.\""] ] },
+    rec:{ word:"RECOMMEND", title:"Understand her, then recommend", line:"Ask using the QUAD-X™ consultation flow, then see which system she needs more.",
+          colA:"Leans to BB PRIME", colB:"Leans to QUAD-X™", listen:"Listen to how she says it 👂",
+          rows:[ ["01","Pigmentation","Dots or patches? How long?","Just a few spots, and my skin looks a bit dull","Patches, a few types, they fade then come back"],
+                 ["02","Past treatment","What have you tried? Any darkening or rebound?","It's my first time treating spots","I've tried many times, no result, even got darker"],
+                 ["+","Current skin","Is your skin sensitive, red or dry?","My skin is OK, I just want it brighter","My skin is very sensitive, it gets red easily"],
+                 ["03","Expectation","Once they fade, what's the biggest difference?","Just fade the spots I can see first","I want to fix it properly, no more coming back"] ],
+          pain:["04","Main hesitation","Her hesitation isn't for choosing the cheaper system — it tells you what to explain."],
+          obj:{ say:"It's too expensive…", wrong:"Switch to the cheaper system right away", ask:"\"Are you mainly worried about budget, or still unsure whether it will work for you?\"",
+                a:["Unsure about results / value","Explain how each dimension helps her spots, then show real cases"],
+                b:["It really is budget","Go back to her needs: if she mainly wants to treat visible spots and dullness, BB PRIME itself is the right system for her"] },
+          foot:"This is a way to think, not a formula. The doctor decides the final plan after the consultation." },
+    say:{ word:"WHAT TO SAY", title:"How to explain it to customers", line:"Tap to copy, paste straight into WhatsApp.", cz:"复制中文", ce:"Copy English", copied:"Copied ✓",
+          items:[ ["BB PRIME", T.zh.say.items[0][1], T.zh.say.items[0][2]],
+                  ["QUAD-X™", T.zh.say.items[1][1], T.zh.say.items[1][2]],
+                  ["She asks: what's the difference?", T.zh.say.items[2][1], T.zh.say.items[2][2]] ] }
+  };
+
+  /* ===================== TRIAL — BB PRIME (2B) vs QUAD-X™ (4B) · editorial UI ===================== */
+  var HOST = document.getElementById("app-trial");
+  if(!HOST) return;
+  function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  var LANG = lsGet("trial_lang", "zh") === "en" ? "en" : "zh", P = T[LANG], D = DIM[LANG];
+  var S = { open:{}, cur:"top" };
+  var IDS = ["top","bb","qx","vs","rec","say"];
+
+  function langSwitch(){ return '<div class="tr-lang"><button type="button" data-tr-lang="zh" class="'+(LANG==="zh"?'cur':'')+'">中文</button><button type="button" data-tr-lang="en" class="'+(LANG==="en"?'cur':'')+'">EN</button></div>'; }
+  function head(no, word, title, line){
+    return '<header class="tr-sh"><div class="tr-kk"><span>'+esc(no)+'</span>'+esc(word)+'</div><h3>'+esc(title)+'</h3><p>'+esc(line)+'</p></header>';
+  }
+  function sub(k){ return LANG==="zh" ? D[k].zh : ""; }   // diagram sub-labels only in Chinese (short enough for circles)
+
+  /* ---------- diagrams (SVG) ---------- */
+  // BB PRIME: two overlapping circles = two dimensions, one system
+  function vennBB(interactive){
+    function node(k, cx, tx){
+      var a = interactive ? ' class="tr-node" data-tr-dim="bb-'+k+'" role="button" tabindex="0"' : ' class="tr-node"';
+      return '<g'+a+'><circle cx="'+cx+'" cy="110" r="84" class="c '+k.toLowerCase()+(S.open["bb-"+k]?' on':'')+'"/>' +
+        '<text x="'+tx+'" y="104" class="n">'+k+'</text>'+(sub(k)?'<text x="'+tx+'" y="124" class="s">'+esc(sub(k))+'</text>':'')+'</g>';
+    }
+    return '<svg class="tr-venn" viewBox="0 0 340 220" aria-hidden="'+(interactive?'false':'true')+'">' +
+      node("BREAK", 128, 92) + node("BOOST", 212, 248) +
+      '<text x="170" y="118" class="core">2B</text></svg>';
+  }
+  // QUAD-X™: yellow core, four connected dimensions on an orbit
+  function orbitQX(interactive){
+    var pos = { BREAK:[92,78], BARRIER:[268,78], BUILD:[268,242], BOOST:[92,242] }, ks = ["BREAK","BARRIER","BUILD","BOOST"];
+    var lines = ks.map(function(k){ return '<line x1="180" y1="160" x2="'+pos[k][0]+'" y2="'+pos[k][1]+'"/>'; }).join("");
+    var nodes = ks.map(function(k, i){
+      var p = pos[k], a = interactive ? ' data-tr-dim="qx-'+k+'" role="button" tabindex="0"' : '';
+      return '<g class="tr-node"'+a+'><circle cx="'+p[0]+'" cy="'+p[1]+'" r="54" class="c'+(S.open["qx-"+k]?' on':'')+'"/>' +
+        '<text x="'+p[0]+'" y="'+(p[1]-(sub(k)?4:-4))+'" class="n">'+k+'</text>'+(sub(k)?'<text x="'+p[0]+'" y="'+(p[1]+16)+'" class="s">'+esc(sub(k))+'</text>':'') +
+        '<text x="'+(p[0]+(i===0||i===3?-46:46))+'" y="'+(p[1]+(i<2?-40:46))+'" class="i">0'+(i+1)+'</text></g>';
+    }).join("");
+    return '<svg class="tr-orbit" viewBox="0 0 360 320" aria-hidden="'+(interactive?'false':'true')+'">' +
+      '<circle cx="180" cy="160" r="124" class="ring"/>' + '<g class="spokes">'+lines+'</g>' + nodes +
+      '<circle cx="180" cy="160" r="44" class="core"/><text x="180" y="158" class="cn">4B</text><text x="180" y="176" class="cs">QUAD-X™</text></svg>';
+  }
+
+  /* ---------- small blocks ---------- */
+  function dimList(sys, keys, extra){
+    return '<ol class="tr-dl">'+keys.map(function(k, i){
+      var id = sys+"-"+k, on = !!S.open[id];
+      return '<li class="'+(on?'on':'')+'"><button type="button" class="tr-dh" data-tr-dim="'+id+'" aria-expanded="'+on+'">' +
+          '<span class="tr-dn">0'+(i+1)+'</span><span class="tr-dk"><b>'+k+'</b><span>'+esc(D[k].zh)+'</span></span><span class="tr-dw">'+esc(D[k].what)+'</span><i>'+(on?'−':'+')+'</i></button>' +
+        (on ? '<div class="tr-db"><p><small>'+esc(P.dimWhat)+'</small>'+esc(D[k].what)+'</p><p><small>'+esc(P.dimWhy)+'</small>'+esc(D[k].why)+'</p>'+(extra?extra(k):'')+'</div>' : '') + '</li>';
+    }).join("")+'</ol>';
+  }
+  function scriptCards(it, tone){
+    return '<div class="tr-say '+(tone||'')+'"><div class="tr-st">'+esc(it[0])+'</div>' +
+      '<div class="tr-pair"><article class="tr-bub"><span class="tr-lg">中文</span><p>'+esc(it[1])+'</p><button type="button" class="tr-cp" data-tr-copy="'+esc(it[1])+'">⧉ '+esc(P.say.cz)+'</button></article>' +
+      '<article class="tr-bub"><span class="tr-lg">EN</span><p>'+esc(it[2])+'</p><button type="button" class="tr-cp" data-tr-copy="'+esc(it[2])+'">⧉ '+esc(P.say.ce)+'</button></article></div></div>';
+  }
+  function price(np, pr){ return '<div class="tr-price"><span class="tr-np">'+esc(P.np)+' <s>'+esc(np)+'</s></span><span class="tr-fp"><small>'+esc(P.first)+'</small><b>'+esc(pr)+'</b> '+esc(P.nett)+'</span></div>'; }
+
+  /* ---------- sections ---------- */
+  function secTop(){
+    var b = P.bb, q = P.qx;
+    return '<section class="tr-x tr-top" id="tr-top" data-sec="top"><div class="tr-in">' +
+      '<div class="tr-q2top"><div class="tr-kick"><i>NEW</i>'+esc(P.kick)+'</div>'+langSwitch()+'</div>' +
+      '<div class="tr-hero"><h1 class="tr-brand">'+esc(P.title)+'<span>.</span></h1><div class="tr-hl"><p class="tr-one">'+esc(P.one)+'</p><p class="tr-lead">'+esc(P.lead)+'</p></div></div>' +
+      '<div class="tr-split">' +
+        '<button type="button" class="tr-sys bb" data-tr-go="bb">' +
+          '<span class="tr-sys-h"><span class="tr-nm">'+esc(b.name)+'</span><span class="tr-badge">2B</span></span>' +
+          '<span class="tr-pos">'+esc(b.pos)+'</span><span class="tr-tag">'+esc(b.tag)+'</span>' +
+          '<span class="tr-dia">'+vennBB(false)+'</span>' +
+          '<span class="tr-pr"><span><b>'+esc(b.price)+'</b> '+esc(P.nett)+'</span><small>'+esc(P.first)+' · '+esc(P.np)+' <s>'+esc(b.npPrice)+'</s></small></span><span class="tr-go">'+esc(P.more)+' <i>→</i></span></button>' +
+        '<button type="button" class="tr-sys qx" data-tr-go="qx">' +
+          '<span class="tr-sys-h"><span class="tr-nm">'+esc(q.name)+'</span><span class="tr-badge">4B</span></span>' +
+          '<span class="tr-pos">'+esc(q.pos)+'</span><span class="tr-tag">'+esc(q.tag)+'</span>' +
+          '<span class="tr-dia">'+orbitQX(false)+'</span>' +
+          '<span class="tr-pr"><span><b>'+esc(q.price)+'</b> '+esc(P.nett)+'</span><small>'+esc(P.first)+' · '+esc(P.np)+' <s>'+esc(q.npPrice)+'</s></small></span><span class="tr-go">'+esc(P.more)+' <i>→</i></span></button>' +
+      '</div>' +
+      '<ul class="tr-same">'+P.same.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ul>' +
+    '</div></section>';
+  }
+  function secBB(){
+    var b = P.bb;
+    return '<section class="tr-x tr-bbx" id="tr-bb" data-sec="bb"><div class="tr-in">' +
+      head("01", "2B · "+b.name, b.name+" · "+b.price+" "+P.nett, b.pos+" — "+b.tag) +
+      '<div class="tr-2col"><div class="tr-dwrap">'+vennBB(true)+'<p class="tr-hint">'+esc(P.tapHint)+'</p></div>' +
+        '<div><p class="tr-key">'+esc(b.line)+'</p>' +
+          dimList("bb", b.dims, function(k){ return '<p class="tr-tr"><small>'+esc(b.treatLbl)+'</small><b>'+esc(b.treat[k])+'</b></p>'; }) +
+          '<div class="tr-chip">'+esc(b.extra)+'</div>' + price(b.npPrice, b.price) + '</div></div>' +
+      scriptCards(P.say.items[0]) +
+    '</div></section>';
+  }
+  function secQX(){
+    var q = P.qx;
+    return '<section class="tr-x tr-qxx" id="tr-qx" data-sec="qx"><div class="tr-in">' +
+      head("02", "4B · "+q.name, q.name+" · "+q.price+" "+P.nett, q.pos+" — "+q.tag) +
+      '<div class="tr-notone"><s>'+esc(q.big)+'</s><b>'+esc(q.big2)+'</b></div>' +
+      '<div class="tr-2col rev"><div class="tr-dwrap">'+orbitQX(true)+'<p class="tr-hint">'+esc(P.tapHint)+'</p></div>' +
+        '<div>'+dimList("qx", q.dims)+'<div class="tr-chip">👩‍⚕️ '+esc(q.note)+'</div>'+price(q.npPrice, q.price)+'</div></div>' +
+      scriptCards(P.say.items[1], "on-dark") +
+    '</div></section>';
+  }
+  function secVS(){
+    var v = P.vs, all = ["BREAK","BARRIER","BUILD","BOOST"];
+    function track(name, has, cls){
+      return '<div class="tr-track '+cls+'"><div class="tr-tn">'+name+'</div><div class="tr-dots">'+all.map(function(k){
+        var on = has.indexOf(k) >= 0;
+        return '<span class="tr-dot'+(on?' on':'')+'"><i></i><b>'+k+'</b><small>'+esc(D[k].zh)+'</small></span>'; }).join('<span class="tr-ln"></span>')+'</div></div>';
+    }
+    return '<section class="tr-x tr-vsx" id="tr-vs" data-sec="vs"><div class="tr-in">' +
+      head("03", v.word, v.title, v.line) +
+      '<div class="tr-tracks">'+track("BB PRIME", ["BREAK","BOOST"], "bb")+track("QUAD-X™", all, "qx")+'</div>' +
+      '<dl class="tr-defs"><div class="tr-dr hd"><dt></dt><dd>BB PRIME</dd><dd class="q">QUAD-X™</dd></div>' +
+        v.rows.map(function(r){ return '<div class="tr-dr"><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd><dd class="q">'+esc(r[2])+'</dd></div>'; }).join("") + '</dl>' +
+      '<div class="tr-rules">'+v.dont.map(function(d){ return '<blockquote class="tr-rule '+(d[0]==="✓"?'ok':'no')+'"><i>'+d[0]+'</i><span>'+esc(d[1])+'</span></blockquote>'; }).join("")+'</div>' +
+    '</div></section>';
+  }
+  function secRec(){
+    var r = P.rec, o = r.obj;
+    return '<section class="tr-x tr-recx" id="tr-rec" data-sec="rec"><div class="tr-in">' + head("04", r.word, r.title, r.line) +
+      '<div class="tr-scale"><span class="l"><b>2B</b>BB PRIME</span><span class="m">'+esc(r.listen)+'</span><span class="r">QUAD-X™<b>4B</b></span></div>' +
+      r.rows.map(function(x){
+        return '<div class="tr-sp"><div class="tr-sq l"><small>'+esc(r.colA)+'</small>“'+esc(x[3])+'”</div>' +
+          '<div class="tr-sc"><i>'+esc(x[0])+'</i><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div>' +
+          '<div class="tr-sq r"><small>'+esc(r.colB)+'</small>“'+esc(x[4])+'”</div></div>'; }).join("") +
+      '<div class="tr-pain"><i>'+esc(r.pain[0])+'</i><b>'+esc(r.pain[1])+'</b><span>'+esc(r.pain[2])+'</span></div>' +
+      '<div class="tr-obj"><div class="tr-os">“'+esc(o.say)+'”</div><div class="tr-ob">' +
+        '<div class="tr-ow"><i>✕</i>'+esc(o.wrong)+'</div>' +
+        '<div class="tr-oa"><i>✓</i>'+esc(o.ask)+'</div>' +
+        '<div class="tr-ofork"><div><b>'+esc(o.a[0])+'</b><span>'+esc(o.a[1])+'</span></div><div><b>'+esc(o.b[0])+'</b><span>'+esc(o.b[1])+'</span></div></div></div></div>' +
+      '<p class="tr-foot">👩‍⚕️ '+esc(r.foot)+'</p>' +
+    '</div></section>';
+  }
+  function secSay(){
+    var s = P.say;
+    return '<section class="tr-x tr-sayx" id="tr-say" data-sec="say"><div class="tr-in">' + head("05", s.word, s.title, s.line) +
+      s.items.map(function(it){ return scriptCards(it); }).join("") + '</div></section>';
+  }
+
+  function render(){
+    HOST.setAttribute("lang", LANG);
+    HOST.innerHTML = secTop() +
+      '<nav class="tr-nav" id="tr-nav"><div class="tr-in">'+IDS.map(function(id){ return '<button type="button" data-tr-go="'+id+'">'+esc(P.nav[id])+'</button>'; }).join("")+langSwitch()+'</div></nav>' +
+      secBB() + secQX() + secVS() + secRec() + secSay() + '<div class="tr-toast" id="tr-toast" hidden></div>';
+    mark();
+  }
+  function mark(){
+    HOST.querySelectorAll(".tr-nav [data-tr-go]").forEach(function(b){ b.classList.toggle("cur", b.dataset.trGo===S.cur); });
+    var b = HOST.querySelector('.tr-nav [data-tr-go="'+S.cur+'"]'), row = HOST.querySelector(".tr-nav .tr-in");
+    if(b && row) row.scrollLeft = Math.max(0, b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2);
+  }
+  function hubH(){ var h = document.getElementById("hub-switcher"); return h ? h.offsetHeight : 54; }
+  function offset(){ var n = document.getElementById("tr-nav"); return hubH() + (n ? n.offsetHeight : 0); }
+  function go(id){
+    var el = document.getElementById("tr-"+id); if(!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - (id==="top" ? hubH() : offset()) + 1;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function(){
+    if(ticking || !HOST.offsetParent) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false; var line = offset() + 40, cur = "top";
+      HOST.querySelectorAll("[data-sec]").forEach(function(s){ if(s.getBoundingClientRect().top <= line) cur = s.dataset.sec; });
+      var last = document.getElementById("tr-say"); if(last && last.getBoundingClientRect().bottom <= window.innerHeight + 4) cur = "say";
+      if(cur !== S.cur){ S.cur = cur; mark(); }
+    });
+  }, { passive: true });
+
+  var tt;
+  function toast(m){ var t = document.getElementById("tr-toast"); if(!t) return; t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ t.hidden = true; }, 1600); }
+  function copyText(txt, btn){
+    function done(){ toast(P.say.copied); if(btn){ btn.classList.add("ok"); setTimeout(function(){ btn.classList.remove("ok"); }, 1200); } }
+    function fallback(){ var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} document.body.removeChild(ta); }
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done, fallback); } else fallback();
+  }
+  function toggleDim(id){ S.open[id] = !S.open[id]; var y = window.pageYOffset; render(); window.scrollTo(0, y); }
+  HOST.addEventListener("click", function(e){
+    var el;
+    if((el = e.target.closest("[data-tr-lang]"))){ var l = el.dataset.trLang; if(l===LANG) return; var y = window.pageYOffset; LANG = l; P = T[LANG]; D = DIM[LANG]; lsSet("trial_lang", LANG); render(); window.scrollTo(0, y); return; }
+    if((el = e.target.closest("[data-tr-go]"))){ go(el.dataset.trGo); return; }
+    if((el = e.target.closest("[data-tr-dim]"))){ toggleDim(el.dataset.trDim); return; }
+    if((el = e.target.closest("[data-tr-copy]"))){ copyText(el.dataset.trCopy, el); return; }
+  });
+  HOST.addEventListener("keydown", function(e){
+    var el = e.target.closest && e.target.closest("g[data-tr-dim]");
+    if(el && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); toggleDim(el.dataset.trDim); }
+  });
+  render();
+
 })();
 </script>
 </body>
