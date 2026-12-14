@@ -8091,6 +8091,9 @@ html[data-theme="dark"] #app-newleads{
   }
 #app-newleads .brand-name{font-family:"Fraunces",serif;font-weight:600;font-size:16px;white-space:nowrap;}
 #app-newleads .header-right{display:flex;align-items:center;gap:12px;margin-left:auto;flex:none;flex-wrap:wrap;}
+#app-newleads .nl-lang{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;flex:none;}
+#app-newleads .nl-lang button{background:transparent;border:0;padding:5px 14px;font-size:12px;font-weight:700;line-height:1.4;color:var(--ink);cursor:pointer;font-family:inherit;}
+#app-newleads .nl-lang button.cur{background:var(--ink);color:#FDC600;}
 #app-newleads .mode-toggle{display:flex;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);flex:none;}
 #app-newleads .mode-toggle button{
     border:none;background:none;padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink-2);
@@ -8366,6 +8369,7 @@ html[data-theme="dark"] #app-newleads{
 
 @media (max-width:880px){
   #app-newleads .app-header{flex-wrap:wrap;padding:12px 16px;}
+  #app-newleads .header-right{width:100%;margin-left:0;justify-content:space-between;}
   #app-newleads .nl-wrap{padding:0 14px 80px;}
   #app-newleads .nl-hero{padding:30px 16px 26px;border-radius:0 0 20px 20px;}
   #app-newleads .nl-hero h1{font-size:23px;}
@@ -8548,6 +8552,188 @@ html[data-theme="dark"] #app-newleads{
 "皮肤不是一个固定的点，而是一个不断变化的过程——压力、紫外线、荷尔蒙、生活习惯、年龄增长都会持续影响当下的皮肤状态。每一次精准诊断，才能带来每一次精准的治疗。\n" +
 "➜ 我们的价值：动态的 AI 皮肤检测。不是一次诊断定生死，而是每次都重新精准评估。";
 
+  /* ============================= LANGUAGE (中文 | EN) ============================= */
+  let LANG = "zh";
+  try{ if(localStorage.getItem("nl_lang")==="en") LANG = "en"; }catch(e){}
+  function L(zh, en){ return LANG==="en" ? en : zh; }
+
+  const SKILLS_EN = [
+    { icon:"question", en:"Strategic Questioning", cn:"Ask Smart Questions", desc:"Ask meaningful questions based on what the customer says, so she realizes her own problem and need. Don't ask just for the sake of asking." },
+    { icon:"heart", en:"Genuine Appreciation", cn:"Give Real Praise", desc:"Give natural, sincere praise based on what the customer really did, chose or tried. Don't compliment every sentence, and never give fake praise." },
+    { icon:"sun", en:"Create Hope", cn:"Give Hope", desc:"Let the customer know her skin problem can be improved in the right direction after a professional assessment. Give reasonable hope, not a promise that the pigmentation will fully go away." },
+  ];
+  const ABCDEF_EN = [
+    { letter:"A", en:"Melasma", cn:"Melasma", desc:"Customers often describe it as “big patches on both cheeks, temples or forehead, same on both sides, greyish-brown, with blurry edges”. Often linked to hormones, pregnancy and long-term sun exposure." },
+    { letter:"B", en:"ABNOM", cn:"ABNOM", desc:"Customers often describe it as “small grey-blue or grey-brown dots on both cheeks, under the eyes or on the nose bridge”. The colour is usually darker and more obvious than melasma." },
+    { letter:"C", en:"Age Spot", cn:"Age Spots / Sun Spots", desc:"Customers often describe it as “brown spots on the face or the back of the hand, with clear edges”. Usually linked to long-term sun exposure or age." },
+    { letter:"D", en:"Freckles", cn:"Freckles", desc:"Customers often describe it as “very small light-brown dots on the nose and both cheeks”. Many have had them since young, and they get more obvious after sun exposure." },
+    { letter:"E", en:"Uneven Skin Tone", cn:"Uneven Skin Tone", desc:"Customers often describe it as “my skin tone looks uneven and some areas look dull”, but there may not be clear individual spots." },
+    { letter:"F", en:"Acne", cn:"Acne / Acne Marks", desc:"Customers often describe it as “I keep getting pimples”, or “the red or dark marks left after the pimples healed”." },
+  ];
+  const STEP1_GOALS_EN = [
+    "Find out where the spots are and roughly how long she has had them",
+    "Notice if the spots are changing (bigger, darker, keep coming back)",
+    "Collect enough information first, instead of rushing to introduce treatments",
+    "Pick up the clues in what she says, to get ready for the next step",
+  ];
+  const STEP1_EXAMPLES_EN = [
+    "Can you tell me roughly when this spot first showed up?",
+    "Lately, does it look more obvious, or has it actually become lighter?",
+    "Which area has the most spots?",
+  ];
+  const STEP2_FLOW_EN = [
+    { no:"01", en:"Diagnosis", cn:"Any Diagnosis Before?", desc:"Has she seen a doctor? Does she know what type of pigmentation she has?" },
+    { no:"02", en:"Current Condition", cn:"Current Condition", desc:"How are the spots and her skin now? Are they getting more obvious, coming back, or causing other worries?" },
+    { no:"03", en:"Treatment History", cn:"Treatment History", desc:"Has she done any treatment before? How was the result? Did it turn darker or come back?" },
+    { no:"04", en:"Real Needs", cn:"Real Needs", desc:"Why does she want to fix it now? What is she really unhappy about? What is she worried about?" },
+  ];
+  const STEP4_FLOW_EN = [
+    { no:"01", en:"Summarize Need", cn:"Summarize Her Need", desc:"Repeat what she told you in a few simple words, so she feels you really listened and understood." },
+    { no:"02", en:"Reinforce Value", cn:"Reinforce the Value", desc:"Explain why it's worth seeing the doctor for her situation, using the value points you brought up earlier." },
+    { no:"03", en:"Recommend Next Step", cn:"Suggest the Next Step", desc:"Suggest coming to the clinic for a Skin Analysis and doctor consultation. Don't just say ‘Welcome to come and have a look’." },
+    { no:"04", en:"Confirm Appointment", cn:"Confirm the Appointment", desc:"Offer a specific date and time naturally and proactively. Don't wait for her to say ‘Let me think about it’." },
+  ];
+  const VALUE_CARDS_EN = {
+    "ai-analysis":{
+      what:"Use a machine to analyse the customer's skin in depth and show what the eyes can't see (for example, how deep and how spread out the pigment is).",
+      when:"When she feels her skin ‘looks fine’, or has no idea how serious her spots are.",
+      value:"Helps her understand why we can't judge her skin by eye alone, and why she needs a doctor's further assessment.",
+      example:"A lot of spots look the same on the surface, so you can't tell how deep they are by eye. With the machine analysis, the doctor can see your real skin condition more clearly, so the assessment is more accurate."
+    },
+    "testimonial":{
+      what:"Photos and improvement journeys of real customers.",
+      when:"When she is unsure and thinks ‘Does this really work?’ or ‘Is it right for me?’",
+      value:"Real cases build trust and show that improvement is possible, but we don't promise that everyone gets the same result.",
+      example:"Let me show you a few customers with a situation similar to yours. Of course everyone's skin is different and results will differ, but at least it gives you a reference."
+    },
+    "edu-images":{
+      what:"Education material that explains pigmentation, skin inflammation, the skin barrier and similar topics.",
+      when:"When she doesn't really understand her spots or her skin, or believes some things that are not quite right.",
+      value:"Helps her understand what is happening to her skin, instead of just ‘wanting to remove spots’ without knowing why.",
+      example:"Actually, how spots form is also related to the skin barrier. I have some material to show you, so when you talk to the doctor later you'll know better what to ask."
+    }
+  };
+  const VALUE_EN_NAMES = { "ai-analysis":"AI Skin Analysis","testimonial":"Testimonial / Before & After","edu-images":"Educational Pigmentation Images" };
+  const CLOSING_SCENARIOS_EN = [
+    { label:"Interested but never books", tip:"She may just need a final push. Offer a specific time instead of asking an open question like “Are you free?” For example: “Let me check for you. Would this Saturday or next Wednesday work better?”" },
+    { label:"Worried about results", tip:"Go back to the Testimonial and the AI Analysis. Stress that the doctor will assess and advise based on her real skin, not a fixed routine. Give reasonable hope and don't over-promise." },
+    { label:"Worried about price", tip:"Don't rush to quote a price or give a discount. First find out if her worry is about ‘budget’ or about ‘is it worth it’. Then explain that after the assessment the doctor will suggest a plan for her situation." },
+    { label:"Wants to think about it", tip:"Don't push. Find out the real reason behind ‘thinking about it’ (no time / not confident / wants to know the price), reply to that reason, then suggest a no-pressure next step, such as a free Skin Analysis first." },
+    { label:"Keeps asking about Treatment but has no clear need", tip:"Gently bring the chat back to Step 1-2. Understand her spots and needs first, then answer the treatment details. Don't turn it into a one-way talk about the treatment." },
+  ];
+  const SCENARIOS_EN = [
+    { quote:"I did laser before, but it didn't work well.",
+      need:"Ask what treatment she did, how long ago, and whether it turned darker or came back. Find out what she wants now: “something that suits my skin better” or “something that lasts longer”.",
+      value:"AI Skin Analysis (to find what was missed before) + Testimonial (similar cases as a reference).",
+      closing:"Sum up that she wants “a plan that suits her skin better”. Suggest an assessment first, and the doctor will decide the right direction." },
+    { quote:"Is this very expensive?",
+      need:"Don't quote a price yet. Ask back: “When you worry about the price, is it more about your budget, or about whether it's worth it?” Find the real concern.",
+      value:"Testimonial: let her see real results and feel that it is “worth it”.",
+      closing:"Explain that the price depends on her assessment result. Suggest booking a visit so the doctor can assess first, then give a clear plan." },
+    { quote:"I need to think about it.",
+      need:"Ask back: “Can you tell me which part makes you want to think about it?” Find out what is really stopping her.",
+      value:"Depends on what is stopping her. If no confidence, use the Testimonial. If she has no idea about time, explain with the AI Analysis (without exaggerating).",
+      closing:"No pressure. Suggest a low-barrier next step, like a free Skin Analysis, instead of booking the treatment right away." },
+    { quote:"Is it safe? Will it turn darker?",
+      need:"This is a Concern. Ask gently if she had a bad experience before, and find the Need behind it (for example, “afraid of failing again”).",
+      value:"Educational Images (why a professional assessment and the right treatment plan matter) + stress that the doctor leads the assessment.",
+      closing:"Explain that the doctor will assess based on her skin type. The way to lower the risk is to get the doctor's professional judgement first, then decide on the plan." },
+    { quote:"I just want to ask the price.",
+      need:"Reply briefly first, then ask: “Can I first understand what you mainly want to improve?” Bring the chat back to her needs.",
+      value:"Depends on the need you find, then pick the most relevant tool to explain.",
+      closing:"Explain that the price differs for each person. Suggest booking an assessment, so the doctor can see her and give a real plan and price." },
+    { quote:"My friend said it worked really well for her.",
+      need:"First acknowledge that she did her homework and listened to her friend's experience. Then ask: “What about you? Which part do you most want to improve?” Make sure she isn't coming only because her friend said it's good.",
+      value:"Testimonial (a few more cases, to show results differ from person to person) + AI Analysis (for her own situation).",
+      closing:"Say her friend's experience is a good reference, but the right plan for her needs the doctor to assess her own skin. Suggest booking a visit." },
+  ];
+  const MISTAKES_EN = [
+    { bad:"Introducing Treatment or Promo too fast", good:"Take time to understand her spots and needs first, then talk about plans" },
+    { bad:"Asking one round of questions and stopping, without going deeper", good:"Keep digging based on her answers to find the real Need" },
+    { bad:"Sending the AI Analysis, Testimonial and education material all at once", good:"Based on the need you found, pick 1-2 most relevant tools to explain" },
+    { bad:"Ignoring her real Concern and moving on", good:"Deal with the concern first. Only then will she listen to your value" },
+    { bad:"Stopping after the value and waiting for her to decide", good:"After summarizing her need and reinforcing the value, offer a specific time to book" },
+  ];
+  const DEFAULT_THREE_SWORDS_TEXT_EN =
+"Misconception 1: Only treating the tip of the iceberg\n" +
+"The spots you can see are only the tip of the iceberg. Below the surface are chronic inflammation, abnormal tiny blood vessels, a damaged skin barrier and an ageing dermis, which keep creating new spots. It's like always throwing out the rubbish without fixing why rubbish keeps appearing.\n" +
+"➜ Our value: Repair the skin ecosystem. We don't only treat the visible spots, we repair the skin ecosystem from the root.\n" +
+"\n" +
+"Misconception 2: Using one method for every layer\n" +
+"Different layers of pigment need different wavelengths and different modes. One wavelength can only solve part of the problem. Multiple wavelengths + multiple modes are needed to solve it across all layers (epidermis, basal layer, shallow dermis and deep dermis are all different).\n" +
+"➜ Our value: Customised treatment. We plan the treatment based on the actual layer where the pigment sits.\n" +
+"\n" +
+"Misconception 3: Using one diagnosis to decide all later treatments\n" +
+"Skin is not a fixed point. It is always changing. Stress, UV, hormones, lifestyle and ageing keep affecting your skin condition. Only an accurate diagnosis each time can lead to an accurate treatment each time.\n" +
+"➜ Our value: Dynamic AI skin analysis. We don't decide everything from one diagnosis. We re-assess accurately every time.";
+
+  const UI = {
+    adminBanner:["Admin Mode — 三剑客内容的编辑会同步给全team。切换回 CSC Mode 结束编辑。","Admin Mode — Edits to the Three Swords content sync to the whole team. Switch back to CSC Mode to stop editing."],
+    heroH1:["从认识顾客的斑，到自然引导预约","From understanding her spots to naturally guiding her to book"],
+    heroP:["这不是一份要你死背的Sales Script。这是一张完整的沟通地图，训练你在面对New Lead的时候，知道现在该做什么、为什么要这样做，一步步建立信任、引导预约。","This is not a sales script to memorize. It is a complete communication map. It trains you to know what to do now and why, when you face a New Lead, so you can build trust step by step and guide her to book."],
+    cap1:["会问","Ask well"], cap1b:["沟通需求","understand her needs"],
+    cap2:["会答","Answer well"], cap2b:["体现专家","show your expertise"],
+    skEyebrow:["贯穿 Step 1 → Step 4","Across Step 1 → Step 4"],
+    skH2:["3 个沟通技巧，贯穿整段对话","3 communication skills for the whole conversation"],
+    skP:["这不是独立的3个步骤，而是在了解斑、找需求、带价值、Closing的每一个阶段，都应该自然地用上。","These are not 3 separate steps. Use them naturally in every stage: understanding the spots, finding needs, bringing value and closing."],
+    skConn:["↓ 贯穿以下 4 个阶段 ↓","↓ Used in all 4 stages below ↓"],
+    goalsTitle:["这一步的目标","Goals of this step"],
+    abcdefHead:["ABCDEF — 我们诊所常见的 6 种色素问题","ABCDEF — the 6 common pigmentation problems in our clinic"],
+    warnTitle:["重要：ABCDEF 不是拿来对顾客下诊断的工具","Important: ABCDEF is not a tool to diagnose customers"],
+    warnBody:["这里的 ABCDEF，只是帮助我们快速记住诊所常见的 6 种色素问题，方便你在顾客描述斑况的时候，快速对上关键字、收集资讯——这跟医学上用来筛查皮肤癌的 ABCDE 检测是完全不同的两件事，请不要混为一谈。顾客的斑实际上属于哪一种，这一定要交给医生透过专业评估来判断，CSC 不能、也不应该替顾客下诊断。我们的角色，是把顾客描述的状况记录清楚，为医生评估做好准备。","This ABCDEF only helps us quickly remember the 6 common pigmentation problems in our clinic, so when a customer describes her spots, you can match the key words and collect information. It is completely different from the ABCDE check doctors use to screen for skin cancer. Please don't mix them up. Which type her spots really are must be decided by the doctor after a professional assessment. CSC cannot and should not diagnose customers. Our role is to record clearly what the customer describes, so the doctor is ready for the assessment."],
+    openers:["开场提问示范","Sample opening questions"],
+    digHead:["顺着回答往下挖 — 示范","Dig deeper from her answer — example"],
+    digQuote:["顾客说：「我之前做过 Laser。」","Customer says: “I did laser before.”"],
+    digAsk:["CSC 应该接着问：","CSC should keep asking:"],
+    dig1:["做了之后效果怎样？","How was the result after that?"],
+    dig2:["有没有出现反黑或者后来又复发？","Did it turn darker, or come back later?"],
+    dig3:["那现在是不是比较想找一个更适合自己肤质的方式？","So now, would you like to find a way that suits your skin better?"],
+    concernP:["顾客担心的表面问题——安全吗？有效吗？会不会很贵？要花多少时间？","The surface worries of the customer: Is it safe? Does it work? Is it expensive? How much time will it take?"],
+    concernH:["Concern 顾虑","Concern"],
+    needH:["Need 需求","Need"],
+    needP:["顾客真正想改善的皮肤问题，以及心里期望达到的结果。","The skin problem she really wants to improve, and the result she hopes for."],
+    cnCap:["顾虑是「担心什么」，需求是「真正想要什么」——听懂顾虑，但别忘了往下挖真正的需求。","A concern is “what she worries about”. A need is “what she really wants”. Understand the concern, but remember to dig deeper for the real need."],
+    swordsTitle:["三剑客 (Three Key Value Pillars)","Three Swords (Three Key Value Pillars)"],
+    swordsPh:["输入贵诊所对「三剑客」的专业定义、使用时机与沟通示范…","Type your clinic's professional definition of the “Three Swords”, when to use it, and sample communication…"],
+    swordsEmpty:["这个概念尚未定义——请 Admin 点击右上角的编辑图示，输入贵诊所对「三剑客」的专业说明、使用时机与沟通示范。","This is not defined yet. Admin, please click the edit icon at the top right and type your clinic's professional explanation of the “Three Swords”, when to use it, and sample communication."],
+    edit:["编辑","Edit"], save:["保存","Save"], cancel:["取消","Cancel"],
+    s3Title:["先找到需求，再带出对应价值","Find the need first, then bring the matching value"],
+    s3Body:["这一步不是把 AI Analysis、Testimonial、卫教图片一次全部丢给顾客。先回想 Step 2 找到的需求，再挑 1-2 个最适合的工具，针对性地解释。","This step is not about throwing the AI Analysis, Testimonial and education images at the customer all at once. Think back to the need you found in Step 2, then pick the 1-2 most suitable tools and explain them to fit her."],
+    closingScen:["Closing Scenarios — 点一下看建议","Closing Scenarios — tap one to see advice"],
+    closingNote:["Closing 要自然、有力量，不是硬套 Sales Script——顾客感觉到的应该是「被理解」，而不是「被推销」。","Closing should feel natural and confident, not a forced sales script. The customer should feel “understood”, not “sold to”."],
+    stepsH2:["4 个阶段，带你走完整段New Lead对话","4 stages to take you through the whole New Lead conversation"],
+    stepsP:["点击每个阶段展开详细内容、核心目标、关键问题和示范。","Tap each stage to open the details, main goals, key questions and examples."],
+    simH2:["情境模拟 — 顾客这样说，你可以怎么接？","Scenario practice — she says this, how can you reply?"],
+    simP:["选一句顾客常见的回应，看看可以怎么继续挖需求、带价值、往Closing走。","Pick a common customer reply and see how to keep digging for needs, bring value and move towards Closing."],
+    tagNeed:["需求方向","Need direction"], tagValue:["价值工具","Value tool"], tagClose:["Closing思路","Closing idea"],
+    misH2:["常见错误 vs 更好的做法","Common mistakes vs better ways"],
+    footTag:["会问：沟通需求　|　会答：体现专家","Ask well: understand her needs　|　Answer well: show your expertise"],
+    footSub:["New Leads 的每一次对话，都是建立信任的机会。","Every New Lead conversation is a chance to build trust."],
+    mSub:["输入密码以解锁编辑权限（跟其他分页共用同一组密码）。","Enter the password to unlock editing (the same password as the other tabs)."],
+    mPw:["密码","Password"], mPh:["输入密码","Enter password"], mUnlock:["解锁","Unlock"],
+    tSaved:["已保存","Saved"],
+    tFail:["保存失败：","Save failed: "], tNet:["请检查网络连线","please check your internet"],
+    tLocal:["已保存在本机（目前离线，没同步到团队）","Saved on this device only (offline, not synced to the team)"],
+    tPw:["密码不对，请再试一次","Wrong password, please try again"],
+    steps:{
+      step1:{en:"Understand Pigmentation",cn:["了解他的斑","Understand Her Spots"],teaser:["先别急着介绍疗程——用 ABCDEF 快速对上顾客说的是哪一种斑","Don't rush to introduce treatments. Use ABCDEF to quickly match which type of spot the customer is describing"]},
+      step2:{en:"Discover Real Needs",cn:["找需求","Find the Needs"],teaser:["顺着顾客的回答往下挖，而不是问完一轮Checklist就结束","Keep digging from her answers. Don't stop after one round of checklist questions"]},
+      step3:{en:"Build Professional Value",cn:["带价值","Bring the Value"],teaser:["先找到需求，再挑对的工具带出专业价值——不是一次全部发出去","Find the need first, then pick the right tool to show professional value. Don't send everything at once"]},
+      step4:{en:"Guide to Appointment",cn:["Closing","Closing"],teaser:["总结需求、给够价值之后，自然地主动引导预约","After summarizing her need and giving enough value, naturally take the lead to guide her to book"]}
+    }
+  };
+  function U(k){ return UI[k][LANG==="en"?1:0]; }
+  function setLang(l){
+    LANG = (l==="en") ? "en" : "zh";
+    try{ localStorage.setItem("nl_lang", LANG); }catch(e){}
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  }
+  function langHtml(){
+    return '<div class="nl-lang"><button type="button" data-nl-lang="zh" class="'+(LANG==="zh"?"cur":"")+'">中文</button><button type="button" data-nl-lang="en" class="'+(LANG==="en"?"cur":"")+'">EN</button></div>';
+  }
+
   /* ============================= STATE ============================= */
   let db = null, useDb = false;
   const ADMIN_PASSWORD = "agh030222";
@@ -8608,13 +8794,13 @@ html[data-theme="dark"] #app-newleads{
   /* ============================= RENDER ============================= */
   function adminBannerHtml(){
     return mode === "admin"
-      ? '<div class="admin-banner">'+ICONS.shield+"<span>Admin Mode — 三剑客内容的编辑会同步给全team。切换回 CSC Mode 结束编辑。</span></div>"
+      ? '<div class="admin-banner">'+ICONS.shield+"<span>"+U("adminBanner")+"</span></div>"
       : "";
   }
   function headerHtml(){
     return '<div class="app-header"><div class="brand"><div class="brand-mark">'+ICONS.sparkle+'</div>' +
       '<div class="brand-name">New Leads Playbook</div></div>' +
-      '<div class="header-right"><div class="mode-toggle">' +
+      '<div class="header-right">'+langHtml()+'<div class="mode-toggle">' +
         '<button type="button" class="'+(mode==="csc"?"active":"")+'" data-nl-mode="csc">'+ICONS.userIcon+" CSC Mode</button>" +
         '<button type="button" class="'+(mode==="admin"?"active admin-active":"")+'" data-nl-mode="admin">'+ICONS.shield+" Admin Mode</button>" +
       "</div></div></div>";
@@ -8622,70 +8808,71 @@ html[data-theme="dark"] #app-newleads{
   function heroHtml(){
     return '<div class="nl-hero"><div class="nl-hero-inner">' +
       '<div class="nl-hero-eyebrow">'+ICONS.sparkle+' New Leads Communication Playbook</div>' +
-      "<h1>从认识顾客的斑，到自然引导预约</h1>" +
-      "<p>这不是一份要你死背的Sales Script。这是一张完整的沟通地图，训练你在面对New Lead的时候，知道现在该做什么、为什么要这样做，一步步建立信任、引导预约。</p>" +
+      "<h1>"+U("heroH1")+"</h1>" +
+      "<p>"+U("heroP")+"</p>" +
       '<div class="nl-principle-row">' + PRINCIPLE_CHIPS.map(function(c, i){
         return '<div class="nl-principle-chip">'+esc(c)+"</div>" + (i<PRINCIPLE_CHIPS.length-1 ? '<span class="nl-principle-arrow">'+ICONS.arrowRight+"</span>" : "");
       }).join("") + "</div>" +
       '<div class="nl-core-caps">' +
-        '<div class="nl-core-cap"><b>会问</b>：沟通需求</div>' +
-        '<div class="nl-core-cap"><b>会答</b>：体现专家</div>' +
+        '<div class="nl-core-cap"><b>'+U("cap1")+'</b>'+(LANG==="en"?": ":"：")+U("cap1b")+'</div>' +
+        '<div class="nl-core-cap"><b>'+U("cap2")+'</b>'+(LANG==="en"?": ":"：")+U("cap2b")+'</div>' +
       "</div>" +
     "</div></div>";
   }
   function skillsHtml(){
     return '<div class="nl-section"><div class="nl-skills-band">' +
-      '<div class="nl-section-head"><div class="nl-eyebrow">贯穿 Step 1 → Step 4</div>' +
-      "<h2>3 个沟通技巧，贯穿整段对话</h2>" +
-      "<p>这不是独立的3个步骤，而是在了解斑、找需求、带价值、Closing的每一个阶段，都应该自然地用上。</p></div>" +
-      '<div class="nl-skills-grid">' + SKILLS.map(function(s){
+      '<div class="nl-section-head"><div class="nl-eyebrow">'+U("skEyebrow")+'</div>' +
+      "<h2>"+U("skH2")+"</h2>" +
+      "<p>"+U("skP")+"</p></div>" +
+      '<div class="nl-skills-grid">' + L(SKILLS,SKILLS_EN).map(function(s){
         return '<div class="nl-skill-card"><div class="nl-skill-icon">'+ICONS[s.icon]+"</div>" +
           "<div><div class=\"nl-skill-en\">"+esc(s.en)+"</div><h3>"+esc(s.cn)+"</h3></div>" +
           "<p>"+esc(s.desc)+"</p></div>";
       }).join("") + "</div>" +
-      '<div class="nl-skills-connector"><div class="line"></div><span>↓ 贯穿以下 4 个阶段 ↓</span><div class="line"></div></div>' +
+      '<div class="nl-skills-connector"><div class="line"></div><span>'+U("skConn")+'</span><div class="line"></div></div>' +
     "</div></div>";
   }
   function stepGoalsHtml(goals){
-    return '<div class="nl-step-goals"><div class="nl-step-goals-title">'+ICONS.target+" 这一步的目标</div><ul>" +
+    return '<div class="nl-step-goals"><div class="nl-step-goals-title">'+ICONS.target+" "+U("goalsTitle")+"</div><ul>" +
       goals.map(function(g){ return "<li>"+ICONS.dot+"<span>"+esc(g)+"</span></li>"; }).join("") +
     "</ul></div>";
   }
   function step1BodyHtml(){
-    return stepGoalsHtml(STEP1_GOALS) +
-      '<div class="nl-subhead">'+ICONS.target+" ABCDEF — 我们诊所常见的 6 种色素问题</div>" +
-      '<div class="nl-abcde-grid">' + ABCDEF.map(function(a){
+    return stepGoalsHtml(L(STEP1_GOALS,STEP1_GOALS_EN)) +
+      '<div class="nl-subhead">'+ICONS.target+" "+U("abcdefHead")+"</div>" +
+      '<div class="nl-abcde-grid">' + L(ABCDEF,ABCDEF_EN).map(function(a){
         return '<div class="nl-abcde-card"><div class="nl-abcde-letter">'+esc(a.letter)+"</div>" +
           "<h4>"+esc(a.cn)+"</h4><div class=\"nl-abcde-en\">"+esc(a.en)+"</div>" +
           "<p>"+esc(a.desc)+"</p></div>";
       }).join("") + "</div>" +
-      '<div class="nl-callout warn"><div class="nl-callout-title">'+ICONS.alertTriangle+" 重要：ABCDEF 不是拿来对顾客下诊断的工具</div>" +
-      "这里的 ABCDEF，只是帮助我们快速记住诊所常见的 6 种色素问题，方便你在顾客描述斑况的时候，快速对上关键字、收集资讯——这跟医学上用来筛查皮肤癌的 ABCDE 检测是完全不同的两件事，请不要混为一谈。顾客的斑实际上属于哪一种，这一定要交给医生透过专业评估来判断，CSC 不能、也不应该替顾客下诊断。我们的角色，是把顾客描述的状况记录清楚，为医生评估做好准备。</div>" +
-      '<div class="nl-subhead">'+ICONS.question+' 开场提问示范</div>' +
-      '<div class="nl-example-box"><ul>' + STEP1_EXAMPLES.map(function(e){ return "<li>"+esc(e)+"</li>"; }).join("") + "</ul></div>";
+      '<div class="nl-callout warn"><div class="nl-callout-title">'+ICONS.alertTriangle+" "+U("warnTitle")+"</div>" +
+      U("warnBody")+"</div>" +
+      '<div class="nl-subhead">'+ICONS.question+' '+U("openers")+'</div>' +
+      '<div class="nl-example-box"><ul>' + L(STEP1_EXAMPLES,STEP1_EXAMPLES_EN).map(function(e){ return "<li>"+esc(e)+"</li>"; }).join("") + "</ul></div>";
   }
   function step2BodyHtml(){
     return '<div class="nl-subhead">'+ICONS.target+" Diagnosis → Current Condition → Treatment History → Real Needs</div>" +
-      '<div class="nl-flow-row">' + STEP2_FLOW.map(function(f, i){
+      '<div class="nl-flow-row">' + L(STEP2_FLOW,STEP2_FLOW_EN).map(function(f, i){
         return '<div class="nl-flow-node"><div class="nl-flow-no">'+esc(f.no)+" · "+esc(f.en)+"</div>" +
           "<h4>"+esc(f.cn)+"</h4><p>"+esc(f.desc)+"</p></div>" +
           (i<STEP2_FLOW.length-1 ? '<div class="nl-flow-arrow">'+ICONS.arrowRight+"</div>" : "");
       }).join("") + "</div>" +
-      '<div class="nl-subhead">'+ICONS.question+" 顺着回答往下挖 — 示范</div>" +
-      '<div class="nl-dig-demo"><div class="nl-dig-quote">顾客说：「我之前做过 Laser。」</div>' +
-      "<div class=\"nl-step-goals-title\">CSC 应该接着问：</div><ul style=\"margin:6px 0 0;padding-left:18px;\">" +
-      "<li style=\"font-size:12.5px;color:var(--ink);margin-bottom:4px;\">做了之后效果怎样？</li>" +
-      "<li style=\"font-size:12.5px;color:var(--ink);margin-bottom:4px;\">有没有出现反黑或者后来又复发？</li>" +
-      "<li style=\"font-size:12.5px;color:var(--ink);\">那现在是不是比较想找一个更适合自己肤质的方式？</li>" +
+      '<div class="nl-subhead">'+ICONS.question+" "+U("digHead")+"</div>" +
+      '<div class="nl-dig-demo"><div class="nl-dig-quote">'+U("digQuote")+'</div>' +
+      "<div class=\"nl-step-goals-title\">"+U("digAsk")+"</div><ul style=\"margin:6px 0 0;padding-left:18px;\">" +
+      "<li style=\"font-size:12.5px;color:var(--ink);margin-bottom:4px;\">"+U("dig1")+"</li>" +
+      "<li style=\"font-size:12.5px;color:var(--ink);margin-bottom:4px;\">"+U("dig2")+"</li>" +
+      "<li style=\"font-size:12.5px;color:var(--ink);\">"+U("dig3")+"</li>" +
       "</ul></div>" +
       '<div class="nl-subhead">'+ICONS.alertTriangle+" Concern ≠ Need</div>" +
       '<div class="nl-concern-need">' +
-        '<div class="nl-cn-card concern"><h4>Concern 顾虑</h4><p>顾客担心的表面问题——安全吗？有效吗？会不会很贵？要花多少时间？</p></div>' +
-        '<div class="nl-cn-card need"><h4>Need 需求</h4><p>顾客真正想改善的皮肤问题，以及心里期望达到的结果。</p></div>' +
+        '<div class="nl-cn-card concern"><h4>'+U("concernH")+'</h4><p>'+U("concernP")+'</p></div>' +
+        '<div class="nl-cn-card need"><h4>'+U("needH")+'</h4><p>'+U("needP")+'</p></div>' +
       "</div>" +
-      '<div class="nl-cn-caption">顾虑是「担心什么」，需求是「真正想要什么」——听懂顾虑，但别忘了往下挖真正的需求。</div>';
+      '<div class="nl-cn-caption">'+U("cnCap")+'</div>';
   }
-  function valueCardHtml(v){
+  function valueCardHtml(v0){
+    const v = LANG==='en' ? Object.assign({}, v0, VALUE_CARDS_EN[v0.id], {en:VALUE_EN_NAMES[v0.id]}) : v0;
     const open = expandedValueCard === v.id;
     return '<div class="nl-value-card'+(open?" expanded":"")+'">' +
       '<div class="nl-value-head" data-nl-action="toggle-value-card" data-id="'+esc(v.id)+'">' +
@@ -8705,27 +8892,27 @@ html[data-theme="dark"] #app-newleads{
     const hasText = threeSwordsText && threeSwordsText.trim();
     let body;
     if(threeSwordsEditing){
-      body = '<textarea class="nl-threeswords-textarea" id="nlThreeSwordsInput" placeholder="输入贵诊所对「三剑客」的专业定义、使用时机与沟通示范…">'+esc(threeSwordsDraft)+'</textarea>' +
+      body = '<textarea class="nl-threeswords-textarea" id="nlThreeSwordsInput" placeholder="'+esc(U("swordsPh"))+'">'+esc(threeSwordsDraft)+'</textarea>' +
         '<div class="nl-threeswords-actions">' +
-          '<button class="btn btn-primary btn-sm" data-nl-action="save-three-swords">'+ICONS.check+" 保存</button>" +
-          '<button class="btn btn-sm" data-nl-action="cancel-edit-three-swords">取消</button>' +
+          '<button class="btn btn-primary btn-sm" data-nl-action="save-three-swords">'+ICONS.check+" "+U("save")+"</button>" +
+          '<button class="btn btn-sm" data-nl-action="cancel-edit-three-swords">'+U("cancel")+'</button>' +
         "</div>";
     } else if(hasText){
-      body = '<div style="font-size:12.5px;color:var(--ink);white-space:pre-wrap;line-height:1.6;">'+esc(threeSwordsText)+"</div>";
+      body = '<div style="font-size:12.5px;color:var(--ink);white-space:pre-wrap;line-height:1.6;">'+esc(LANG==="en" && threeSwordsText.trim()===DEFAULT_THREE_SWORDS_TEXT.trim() ? DEFAULT_THREE_SWORDS_TEXT_EN : threeSwordsText)+"</div>";
     } else {
-      body = '<div class="nl-threeswords-placeholder">这个概念尚未定义——请 Admin 点击右上角的编辑图示，输入贵诊所对「三剑客」的专业说明、使用时机与沟通示范。</div>';
+      body = '<div class="nl-threeswords-placeholder">'+U("swordsEmpty")+'</div>';
     }
     return '<div class="nl-value-card'+(open?" expanded":"")+'">' +
       '<div class="nl-value-head" data-nl-action="toggle-value-card" data-id="three-swords">' +
-        '<div class="nl-value-icon">'+ICONS.shield+"</div><h4>三剑客 (Three Key Value Pillars)</h4>" +
-        (mode==="admin" && !threeSwordsEditing ? '<button class="btn btn-sm nl-threeswords-edit-btn" data-nl-action="edit-three-swords">'+ICONS.pencil+" 编辑</button>" : "") +
+        '<div class="nl-value-icon">'+ICONS.shield+"</div><h4>"+U("swordsTitle")+"</h4>" +
+        (mode==="admin" && !threeSwordsEditing ? '<button class="btn btn-sm nl-threeswords-edit-btn" data-nl-action="edit-three-swords">'+ICONS.pencil+" "+U("edit")+"</button>" : "") +
         '<span class="nl-value-chevron">'+ICONS.chevronDown+"</span>" +
       "</div>" +
       '<div class="nl-value-body">'+body+"</div></div>";
   }
   function step3BodyHtml(){
-    return '<div class="nl-callout info"><div class="nl-callout-title">'+ICONS.sparkle+" 先找到需求，再带出对应价值</div>" +
-      "这一步不是把 AI Analysis、Testimonial、卫教图片一次全部丢给顾客。先回想 Step 2 找到的需求，再挑 1-2 个最适合的工具，针对性地解释。</div>" +
+    return '<div class="nl-callout info"><div class="nl-callout-title">'+ICONS.sparkle+" "+U("s3Title")+"</div>" +
+      U("s3Body")+"</div>" +
       '<div class="nl-value-grid">' +
         VALUE_CARDS.map(valueCardHtml).join("") +
         threeSwordsCardHtml() +
@@ -8733,16 +8920,16 @@ html[data-theme="dark"] #app-newleads{
   }
   function step4BodyHtml(){
     return '<div class="nl-subhead">'+ICONS.target+" Closing Framework</div>" +
-      '<div class="nl-closing-grid">' + STEP4_FLOW.map(function(f){
+      '<div class="nl-closing-grid">' + L(STEP4_FLOW,STEP4_FLOW_EN).map(function(f){
         return '<div class="nl-closing-node"><div class="nl-flow-no">'+esc(f.no)+" · "+esc(f.en)+"</div>" +
           "<h4>"+esc(f.cn)+"</h4><p>"+esc(f.desc)+"</p></div>";
       }).join("") + "</div>" +
-      '<div class="nl-subhead">'+ICONS.question+" Closing Scenarios — 点一下看建议"+"</div>" +
-      '<div class="nl-closing-scenarios">' + CLOSING_SCENARIOS.map(function(s, i){
+      '<div class="nl-subhead">'+ICONS.question+" "+U("closingScen")+"</div>" +
+      '<div class="nl-closing-scenarios">' + L(CLOSING_SCENARIOS,CLOSING_SCENARIOS_EN).map(function(s, i){
         return '<button type="button" class="nl-chip'+(activeClosing===i?" active":"")+'" data-nl-action="set-closing" data-idx="'+i+'">'+esc(s.label)+"</button>";
       }).join("") + "</div>" +
-      (activeClosing!=null ? '<div class="nl-closing-result">'+esc(CLOSING_SCENARIOS[activeClosing].tip)+"</div>" : "") +
-      '<div class="nl-closing-note">Closing 要自然、有力量，不是硬套 Sales Script——顾客感觉到的应该是「被理解」，而不是「被推销」。</div>';
+      (activeClosing!=null ? '<div class="nl-closing-result">'+esc(L(CLOSING_SCENARIOS,CLOSING_SCENARIOS_EN)[activeClosing].tip)+"</div>" : "") +
+      '<div class="nl-closing-note">'+U("closingNote")+'</div>';
   }
 
   const STEPS_META = [
@@ -8754,15 +8941,16 @@ html[data-theme="dark"] #app-newleads{
 
   function stepsHtml(){
     return '<div class="nl-section"><div class="nl-section-head"><div class="nl-eyebrow">Interactive Journey</div>' +
-      "<h2>4 个阶段，带你走完整段New Lead对话</h2>" +
-      "<p>点击每个阶段展开详细内容、核心目标、关键问题和示范。</p></div>" +
+      "<h2>"+U("stepsH2")+"</h2>" +
+      "<p>"+U("stepsP")+"</p></div>" +
       '<div class="nl-steps">' + STEPS_META.map(function(s){
         const open = !!expandedSteps[s.id];
+        const sm = UI.steps[s.id], zi = LANG==="en"?1:0;
         return '<div class="nl-step'+(open?" expanded":"")+'">' +
           '<div class="nl-step-head" data-nl-action="toggle-step" data-id="'+s.id+'">' +
             '<div class="nl-step-no">'+esc(s.no)+"</div>" +
             '<div class="nl-step-head-text"><div class="nl-step-kicker">STEP '+esc(s.no)+" · "+esc(s.en)+"</div>" +
-              "<h3>"+esc(s.cn)+"</h3><div class=\"nl-step-teaser\">"+esc(s.teaser)+"</div></div>" +
+              "<h3>"+esc(LANG==="en"?sm.cn[1]:s.cn)+"</h3><div class=\"nl-step-teaser\">"+esc(LANG==="en"?sm.teaser[1]:s.teaser)+"</div></div>" +
             '<span class="nl-step-chevron">'+ICONS.chevronDown+"</span>" +
           "</div>" +
           '<div class="nl-step-body">' + (open ? s.body() : "") + "</div>" +
@@ -8771,26 +8959,26 @@ html[data-theme="dark"] #app-newleads{
   }
 
   function simulatorHtml(){
-    const s = SCENARIOS[activeScenario] || SCENARIOS[0];
+    const SC = L(SCENARIOS,SCENARIOS_EN); const s = SC[activeScenario] || SC[0];
     return '<div class="nl-section"><div class="nl-section-head"><div class="nl-eyebrow">Scenario Learning</div>' +
-      "<h2>情境模拟 — 顾客这样说，你可以怎么接？</h2>" +
-      "<p>选一句顾客常见的回应，看看可以怎么继续挖需求、带价值、往Closing走。</p></div>" +
-      '<div class="nl-sim-card"><div class="nl-sim-chips">' + SCENARIOS.map(function(sc, i){
+      "<h2>"+U("simH2")+"</h2>" +
+      "<p>"+U("simP")+"</p></div>" +
+      '<div class="nl-sim-card"><div class="nl-sim-chips">' + SC.map(function(sc, i){
         return '<button type="button" class="nl-chip'+(activeScenario===i?" active":"")+'" data-nl-action="set-scenario" data-idx="'+i+'">'+esc(sc.quote)+"</button>";
       }).join("") + "</div>" +
       '<div class="nl-sim-result"><div class="nl-sim-quote">“'+esc(s.quote)+'”</div>' +
       '<div class="nl-sim-rows">' +
-        '<div class="nl-sim-row"><div class="nl-sim-tag">需求方向</div><p>'+esc(s.need)+"</p></div>" +
-        '<div class="nl-sim-row"><div class="nl-sim-tag">价值工具</div><p>'+esc(s.value)+"</p></div>" +
-        '<div class="nl-sim-row"><div class="nl-sim-tag">Closing思路</div><p>'+esc(s.closing)+"</p></div>" +
+        '<div class="nl-sim-row"><div class="nl-sim-tag">'+U("tagNeed")+'</div><p>'+esc(s.need)+"</p></div>" +
+        '<div class="nl-sim-row"><div class="nl-sim-tag">'+U("tagValue")+'</div><p>'+esc(s.value)+"</p></div>" +
+        '<div class="nl-sim-row"><div class="nl-sim-tag">'+U("tagClose")+'</div><p>'+esc(s.closing)+"</p></div>" +
       "</div></div></div></div>";
   }
 
 
   function mistakesHtml(){
     return '<div class="nl-section"><div class="nl-section-head"><div class="nl-eyebrow">Common Mistakes</div>' +
-      "<h2>常见错误 vs 更好的做法</h2></div>" +
-      '<div class="nl-mistakes-grid">' + MISTAKES.map(function(m){
+      "<h2>"+U("misH2")+"</h2></div>" +
+      '<div class="nl-mistakes-grid">' + L(MISTAKES,MISTAKES_EN).map(function(m){
         return '<div class="nl-mistake-row">' +
           '<div class="nl-mistake-card bad">'+ICONS.x+"<p>"+esc(m.bad)+"</p></div>" +
           '<div class="nl-mistake-card good">'+ICONS.check+"<p>"+esc(m.good)+"</p></div>" +
@@ -8799,15 +8987,15 @@ html[data-theme="dark"] #app-newleads{
   }
 
   function footerHtml(){
-    return '<div class="nl-footer"><div class="nl-footer-tagline">会问：沟通需求　|　会答：体现专家</div>' +
-      '<div class="nl-footer-sub">New Leads 的每一次对话，都是建立信任的机会。</div></div>';
+    return '<div class="nl-footer"><div class="nl-footer-tagline">'+U("footTag")+'</div>' +
+      '<div class="nl-footer-sub">'+U("footSub")+'</div></div>';
   }
 
   function adminPasswordModalHtml(){
     return '<div class="overlay" data-nl-action="close-modal-bg"><div class="modal">' +
-      '<h2>Admin Mode</h2><div class="modal-sub">输入密码以解锁编辑权限（跟其他分页共用同一组密码）。</div>' +
-      '<div class="field"><label>密码</label><input type="password" id="nlAdminPwInput" placeholder="输入密码" /></div>' +
-      '<div class="modal-actions"><button class="btn" data-nl-action="close-modal">取消</button><button class="btn btn-primary" data-nl-action="submit-admin-password">解锁</button></div>' +
+      '<h2>Admin Mode</h2><div class="modal-sub">'+U("mSub")+'</div>' +
+      '<div class="field"><label>'+U("mPw")+'</label><input type="password" id="nlAdminPwInput" placeholder="'+U("mPh")+'" /></div>' +
+      '<div class="modal-actions"><button class="btn" data-nl-action="close-modal">'+U("cancel")+'</button><button class="btn btn-primary" data-nl-action="submit-admin-password">'+U("mUnlock")+'</button></div>' +
     "</div></div>";
   }
   function modalHtml(){
@@ -8838,6 +9026,8 @@ html[data-theme="dark"] #app-newleads{
 
   /* ============================= CLICK DISPATCH ============================= */
   document.addEventListener("click", function(e){
+    const lb = e.target.closest("#app-newleads [data-nl-lang]");
+    if(lb){ setLang(lb.dataset.nlLang); return; }
     const modeBtn = e.target.closest("#app-newleads [data-nl-mode]");
     if(modeBtn){
       const target = modeBtn.dataset.nlMode;
@@ -8890,10 +9080,10 @@ html[data-theme="dark"] #app-newleads{
         render();
         if(useDb && db){
           db.collection("newLeadsContent").doc("threeSwords").set({ text: text }, { merge:true })
-            .then(function(){ showToast("已保存"); })
-            .catch(function(err){ showToast("保存失败："+(err&&err.message?err.message:"请检查网络连线"), true); });
+            .then(function(){ showToast(U("tSaved")); })
+            .catch(function(err){ showToast(U("tFail")+(err&&err.message?err.message:U("tNet")), true); });
         } else {
-          showToast("已保存在本机（目前离线，没同步到团队）");
+          showToast(U("tLocal"));
         }
         break;
       }
@@ -8912,7 +9102,7 @@ html[data-theme="dark"] #app-newleads{
           modal = null;
           render();
         } else {
-          showToast("密码不对，请再试一次", true);
+          showToast(U("tPw"), true);
         }
         break;
       }
@@ -9257,19 +9447,24 @@ html[data-theme="dark"] #app-newleads{
   }
  }
 }</script>
-<script>var CALLMAP_CSS="/* Layout: left-to-right thinking map on a dotted board \u2014 tree on the left, four route lanes fanning right; scripts live only in the side panel */\n:host{\n  --bg:#ECEFF2; --canvas:#FFFFFF; --surface:#FFFFFF; --surface-2:#F4F6F8; --ink:#16202B; --muted:#5D6975; --faint:#8E99A4;\n  --line:#DCE2E7; --dot:#DCE1E6; --wire:#C2CBD3;\n  --ask:#4152C8; --ask-bg:#EDEFFC;\n  --rA:#2A8574; --rB:#3A6DB4; --rC:#8852A4; --rD:#BB7133;\n  --on-route:#FFFFFF;\n  --shadow-s:0 1px 2px rgba(22,32,43,.06),0 3px 10px rgba(22,32,43,.05);\n  --shadow-m:0 2px 6px rgba(22,32,43,.07),0 16px 34px rgba(22,32,43,.12);\n  --font:Arial,sans-serif;\n  --ease:cubic-bezier(.2,.8,.2,1);\n}\n@media (prefers-color-scheme:dark){:host(:not([data-theme=\"light\"])){\n  --bg:#0D1217; --canvas:#141B22; --surface:#1A222A; --surface-2:#1F2831; --ink:#E6EBF0; --muted:#A0ACB7; --faint:#75818C;\n  --line:#2A343E; --dot:#222C35; --wire:#3A4652; --ask:#A0AAFF; --ask-bg:#1F2648;\n  --rA:#5CC4AE; --rB:#7FA7E6; --rC:#C38DDC; --rD:#E5A66B; --on-route:#0D1217;\n  --shadow-s:0 1px 2px rgba(0,0,0,.4),0 3px 10px rgba(0,0,0,.25); --shadow-m:0 2px 6px rgba(0,0,0,.4),0 16px 34px rgba(0,0,0,.45); color-scheme:dark}}\n:host([data-theme=\"dark\"]){\n  --bg:#0D1217; --canvas:#141B22; --surface:#1A222A; --surface-2:#1F2831; --ink:#E6EBF0; --muted:#A0ACB7; --faint:#75818C;\n  --line:#2A343E; --dot:#222C35; --wire:#3A4652; --ask:#A0AAFF; --ask-bg:#1F2648;\n  --rA:#5CC4AE; --rB:#7FA7E6; --rC:#C38DDC; --rD:#E5A66B; --on-route:#0D1217;\n  --shadow-s:0 1px 2px rgba(0,0,0,.4),0 3px 10px rgba(0,0,0,.25); --shadow-m:0 2px 6px rgba(0,0,0,.4),0 16px 34px rgba(0,0,0,.45); color-scheme:dark}\n\n*{box-sizing:border-box}\n:host,button,input,select,textarea{font-family:var(--font)}\n:host{display:block;background:transparent;color:var(--ink);font-size:15px;line-height:1.6;margin:0;min-height:calc(100vh - 52px)}\nbutton,input,select,textarea{font-size:inherit;color:inherit}\nbutton{cursor:pointer}\n:focus-visible{outline:2px solid var(--ask);outline-offset:3px}\n.cm-app{transition:padding-right .4s var(--ease)}\n\n/* ---------- header ---------- */\n.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding:26px 24px 18px;max-width:1720px;margin:0 auto}\n.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:700;text-transform:uppercase}\n.top h1{font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.01em;text-wrap:balance}\n.top h1 em{font-style:normal;color:var(--faint);font-weight:400;margin-left:8px}\n.sub{margin:0;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}\n.sub .st{display:inline-flex;align-items:center;gap:6px;background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:3px 11px}\n.sub .st b{color:var(--ink)}\n.sub .arrow{color:var(--faint)}\n.right{display:flex;flex-direction:column;align-items:flex-end;gap:12px;min-width:0}\n.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);justify-content:flex-end}\n.legend span{display:inline-flex;align-items:center;gap:7px}\n.lg{display:inline-block;width:20px;height:13px;border-radius:5px}\n.lg-c{border:1.5px solid var(--ink);background:var(--surface);border-radius:999px}\n.lg-q{background:var(--ask-bg);border:1.5px solid var(--ask);border-radius:7px 7px 7px 2px}\n.lg-k{background:var(--surface);box-shadow:var(--shadow-s);border:1px solid var(--line)}\n.lg-n{background:var(--rD)}\n.lg-x{background:var(--ink);border-radius:999px}\n.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}\n.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}\n.btn:hover{border-color:var(--faint);transform:translateY(-1px)}\n.btn.on{background:var(--ink);color:var(--canvas);border-color:var(--ink)}\n.btn.primary{background:var(--ask);border-color:var(--ask);color:var(--on-route)}\n.dirty-note{font-size:12.5px;color:var(--rD);font-weight:700}\n.banner{max-width:1720px;margin:0 auto;padding:0 32px}\n.banner div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--rD);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px}\n\n/* ---------- board ---------- */\n.stage{max-width:1720px;margin:0 auto;padding:0 24px 28px}\n.board-scroll{overflow-x:auto;border-radius:30px;-webkit-overflow-scrolling:touch}\n.board{position:relative;min-width:1300px;background-color:var(--canvas);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:22px 22px;border-radius:30px;box-shadow:var(--shadow-s);padding:44px 22px 24px}\n.wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}\n.wires path{fill:none;stroke:var(--wire);stroke-width:1.8;stroke-linecap:round;transition:stroke .3s,stroke-width .3s,opacity .3s}\n.wires path.rt{stroke:var(--rc);opacity:.6}\n.wires path.hot{stroke:var(--rc,var(--ink));stroke-width:2.8;opacity:1}\n.board.focus .wires path:not(.hot){opacity:.25}\n.wires.intro path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--ease) forwards;animation-delay:var(--d,0s)}\n@keyframes draw{to{stroke-dashoffset:0}}\n.grid{position:relative;z-index:1;display:grid;grid-template-columns:116px 104px 76px minmax(0,1fr);column-gap:30px;row-gap:22px;align-items:center}\n.cell{display:flex;align-items:center;min-width:0}\n\n/* shared node behaviour */\n.nd{position:relative;border:0;background:none;padding:0;text-align:left;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease),opacity .35s,border-color .25s,background .25s}\n.nd:hover{transform:translateY(-2px)}\n.board.focus .nd:not(.on-trail):not(.active):not(.ahead):not(.twin){opacity:.4}\n.board.focus .nd:hover{opacity:1}\n.reveal{animation:rise .6s var(--ease) both;animation-delay:var(--d,0s)}\n@keyframes rise{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}\n\n/* root */\n.n-root{width:100%;background:var(--ink);color:var(--canvas);border-radius:26px;padding:20px 12px 18px;box-shadow:0 0 0 7px color-mix(in srgb,var(--ink) 7%,transparent),var(--shadow-m);text-align:center}\n.n-root .eb{display:block;font-size:10px;letter-spacing:.2em;opacity:.6;font-weight:700}\n.n-root .lb{display:block;font-size:19px;font-weight:700;line-height:1.2;margin-top:6px}\n.n-root .hn{display:block;font-size:12px;opacity:.7;margin-top:6px}\n.n-root.active{box-shadow:0 0 0 4px var(--canvas),0 0 0 7px var(--ink),var(--shadow-m)}\n\n/* CSC question (speech bubble) */\n.n-q{width:100%;background:var(--ask-bg);border:1.5px solid color-mix(in srgb,var(--ask) 55%,transparent);border-radius:20px 20px 20px 6px;padding:12px 14px 13px;box-shadow:var(--shadow-s)}\n.n-q .eb{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.12em;color:var(--ask);font-weight:700}\n.n-q .lb{display:block;font-size:17px;font-weight:700;margin-top:3px}\n.n-q .hn{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}\n.n-q:hover{box-shadow:var(--shadow-m)}\n.n-q.on-trail{border-color:var(--ask)}\n.n-q.active{border-color:var(--ask);box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--ask),var(--shadow-m)}\n\n/* customer answer (outlined pill) */\n.n-c{width:100%;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:999px;padding:10px 10px 11px;text-align:center;box-shadow:var(--shadow-s)}\n.n-c .eb{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--muted);font-weight:700}\n.n-c .lb{display:block;font-size:20px;font-weight:700;line-height:1.2}\n.n-c:hover{box-shadow:var(--shadow-m)}\n.n-c.on-trail,.n-c.active{border-color:var(--ink)}\n.n-c.active{box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--ink),var(--shadow-m)}\n\n/* lanes */\n.lane{position:relative;min-width:max-content;display:flex;align-items:center;min-height:100px;padding:22px 14px 16px 12px;border-radius:24px;background:color-mix(in srgb,var(--route) 6%,var(--canvas));border:1px solid color-mix(in srgb,var(--route) 18%,transparent);transition:background .35s,border-color .35s,box-shadow .35s}\n.lane:hover{border-color:color-mix(in srgb,var(--route) 38%,transparent)}\n.board.focus .lane:not(.lane-on){background:color-mix(in srgb,var(--route) 2%,var(--canvas))}\n.lane.lane-on{border-color:color-mix(in srgb,var(--route) 50%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--route) 8%,transparent)}\n.lane-id{position:absolute;top:-11px;left:18px;display:inline-flex;align-items:center;gap:8px;background:var(--route);color:var(--on-route);border-radius:999px;padding:3px 12px 3px 4px;font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:var(--shadow-s)}\n.lane-id b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--on-route) 25%,transparent);font-size:11px}\n\n/* leaf = customer's answer that opens the route */\n.n-leaf{flex:none;width:140px;background:var(--surface);border:1.5px solid var(--route);border-radius:20px;padding:10px 14px 11px;box-shadow:var(--shadow-s)}\n.n-leaf .eb{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--muted);font-weight:700}\n.n-leaf .lb{display:block;font-size:19px;font-weight:700;color:var(--route);line-height:1.25}\n.n-leaf .hn{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:4px;text-wrap:balance}\n.n-leaf:hover{box-shadow:var(--shadow-m)}\n.n-leaf.active{box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--route),var(--shadow-m)}\n\n/* connectors inside a lane */\n.link{flex:1 1 14px;min-width:12px;max-width:44px;height:2px;margin:0 3px;background:color-mix(in srgb,var(--route) 40%,transparent);position:relative;border-radius:2px;transition:background .3s}\n.link::after{content:\"\";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:6px solid color-mix(in srgb,var(--route) 55%,transparent);border-right:0}\n.link.hot{background:var(--route)}\n.link.hot::after{border-left-color:var(--route)}\n\n/* knowledge chips */\n.chip{flex:none;display:flex;align-items:center;gap:7px;max-width:148px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:7px 11px 7px 7px;box-shadow:var(--shadow-s)}\n.chip .ic{flex:none;width:30px;height:30px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:color-mix(in srgb,var(--route) 12%,var(--surface));transition:transform .3s var(--ease)}\n.chip .lb{font-size:13.5px;font-weight:700;line-height:1.25;word-break:keep-all;overflow-wrap:normal}\n.chip:hover{border-color:color-mix(in srgb,var(--route) 60%,transparent);box-shadow:var(--shadow-m)}\n.chip:hover .ic{transform:scale(1.08) rotate(-4deg)}\n.chip.on-trail{border-color:var(--route)}\n.chip.active{border-color:var(--route);box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--route),var(--shadow-m)}\n.chip.twin{border-color:var(--route);border-style:dashed}\n.chip.k-need{background:var(--route);border-color:var(--route);color:var(--on-route);padding:11px 16px 11px 10px;max-width:196px;box-shadow:0 0 0 6px color-mix(in srgb,var(--route) 14%,transparent),var(--shadow-m)}\n.chip.k-need .ic{width:40px;height:40px;font-size:21px;background:color-mix(in srgb,var(--on-route) 22%,transparent)}\n.chip.k-need .lb{font-size:18px}\n.chip.k-need .sm{display:block;font-size:11px;font-weight:400;opacity:.85;white-space:nowrap}\n.chip.k-need.active{box-shadow:0 0 0 3px var(--canvas),0 0 0 6px var(--route),var(--shadow-m)}\n.chip.k-closing{background:var(--ink);border-color:var(--ink);color:var(--canvas);border-radius:999px;padding-right:18px}\n.chip.k-closing .ic{background:color-mix(in srgb,var(--canvas) 16%,transparent);border-radius:50%}\n.chip.k-closing.active{box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--ink),var(--shadow-m)}\n.chip.k-question{background:var(--ask-bg);border-color:color-mix(in srgb,var(--ask) 50%,transparent);border-radius:18px 18px 18px 6px}\n.shared{position:absolute;top:-9px;right:-6px;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--canvas);border:1px solid color-mix(in srgb,var(--route) 45%,transparent);color:var(--route);white-space:nowrap}\n.x-step{flex:none;margin-left:-10px;margin-right:2px;align-self:flex-start;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;line-height:1;position:relative;z-index:2}\n.add-step{flex:none;margin-left:10px;border:1.5px dashed var(--route);color:var(--route);background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700}\n\n.board-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:26px;font-size:12.5px;color:var(--muted)}\n.board-foot b{color:var(--ink)}\n\n/* library */\n.lib{max-width:1720px;margin:0 auto;padding:6px 24px 56px}\n.lib h2{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:700;margin:0 0 12px;text-transform:uppercase}\n.lib-row{display:flex;flex-wrap:wrap;gap:8px}\n.lib-chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px 6px 9px;font-size:13.5px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:transform .2s,box-shadow .2s}\n.lib-chip:hover{transform:translateY(-1px);box-shadow:var(--shadow-s)}\n.lib-chip small{color:var(--muted);font-size:11.5px;font-weight:400}\n.lib-new{border:1.5px dashed var(--ask);color:var(--ask);background:transparent}\n\n/* ---------- panel ---------- */\n.panel{--route:var(--ink);position:fixed;z-index:400;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--canvas);border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(10,20,30,.14);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 22px) 28px calc(env(safe-area-inset-bottom,0px) + 36px);transform:translateX(104%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s}\n.panel.show{transform:none;visibility:visible}\n.p-bar{position:absolute;left:0;right:0;top:0;height:4px;background:var(--route);transition:background .3s}\n@media (min-width:1000px){.cm-app.panel-open{padding-right:460px}}\n@media (max-width:760px){\n  .panel{top:auto;left:0;width:100%;max-height:88vh;border-left:0;border-radius:24px 24px 0 0;transform:translateY(104%)}\n  .top,.stage,.lib,.banner{padding-left:16px;padding-right:16px}\n  .right{align-items:flex-start}.legend,.actions{justify-content:flex-start}\n}\n.swap{animation:swap .45s var(--ease) both}\n@keyframes swap{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}\n.p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}\n.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;font-size:12px;color:var(--muted);min-width:0;padding-top:6px}\n.crumbs .lead{font-weight:700;letter-spacing:.1em;font-size:10.5px;margin-right:6px;color:var(--faint)}\n.crumb{border:0;background:transparent;padding:2px 6px;border-radius:7px;color:var(--muted);font-size:12px}\n.crumb:hover{background:var(--surface-2);color:var(--ink)}\n.crumb.cur{color:var(--route);font-weight:700;background:color-mix(in srgb,var(--route) 10%,transparent)}\n.sep{color:var(--faint);font-size:11px}\n.x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:15px;color:var(--muted);transition:transform .25s var(--ease),color .2s}\n.x:hover{transform:rotate(90deg);color:var(--ink)}\n.p-title{display:flex;align-items:center;gap:16px;margin:20px 0 4px}\n.p-ic{flex:none;width:60px;height:60px;border-radius:20px;display:grid;place-items:center;font-size:29px;background:color-mix(in srgb,var(--route) 12%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--route) 22%,transparent)}\n.p-title .kd{font-size:10.5px;letter-spacing:.14em;color:var(--route);font-weight:700}\n.p-title h2{margin:2px 0 0;font-size:26px;line-height:1.2;font-weight:700;text-wrap:balance;outline:none}\n.share{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:3px 10px}\n.sec{margin-top:26px}\n.sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.06em}\n.sec-h .em{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--surface-2)}\n.sec-h small{font-weight:400;color:var(--faint);letter-spacing:0;font-size:12px}\n.sec-h::after{content:\"\";flex:1;height:1px;background:var(--line)}\n/* \u4f1a\u95ee */\n.asks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;position:relative}\n.asks.many::before{content:\"\";position:absolute;left:11px;top:18px;bottom:18px;width:2px;background:color-mix(in srgb,var(--ask) 25%,transparent);border-radius:2px}\n.ask{position:relative;display:flex;gap:12px;align-items:flex-start}\n.ask .n{flex:none;position:relative;z-index:1;width:24px;height:24px;border-radius:50%;background:var(--ask);color:var(--on-route);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:12px;box-shadow:0 0 0 4px var(--canvas)}\n.bubble{position:relative;flex:1;min-width:0;background:var(--ask-bg);border-radius:20px 20px 20px 6px;padding:14px 16px 14px 40px}\n.bubble::before{content:\"\\201C\";position:absolute;left:13px;top:6px;font-size:40px;line-height:1;color:color-mix(in srgb,var(--ask) 45%,transparent);font-weight:700}\n.bubble p{margin:0;font-size:16.5px;line-height:1.7;color:var(--ink)}\n.copy{float:right;margin:-4px -6px 4px 10px;border:1px solid transparent;background:var(--canvas);border-radius:999px;font-size:11px;font-weight:700;padding:3px 10px;color:var(--muted);transition:color .2s,border-color .2s}\n.copy:hover{border-color:var(--line);color:var(--ink)}\n/* \u4f1a\u7b54 */\n.ans{display:flex;flex-direction:column;gap:10px}\n.say{position:relative;margin:0;padding:13px 16px 13px 40px;border-radius:6px 20px 20px 20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-s);font-size:15.5px;line-height:1.75}\n.say::before{content:\"\\201C\";position:absolute;left:13px;top:6px;font-size:38px;line-height:1;color:color-mix(in srgb,var(--route) 50%,transparent);font-weight:700}\n.plain{margin:6px 0 0;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700}\n.ans ul{margin:0;padding:12px 16px 12px 32px;background:var(--surface-2);border-radius:16px;font-size:14.5px}\n.tip{margin:0;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;background:var(--surface-2);border-radius:12px;padding:9px 12px}\n.tip::before{content:\"\u2726\";color:var(--route);font-size:11px;margin-top:2px}\n.notes{margin-top:16px;display:flex;flex-direction:column;gap:8px}\n/* visual blocks */\n.flowviz{display:flex;align-items:stretch;margin:2px 0 6px}\n.fv-step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 8px 12px;border-radius:18px;background:color-mix(in srgb,var(--route) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--route) 18%,transparent);animation:rise .5s var(--ease) both;animation-delay:var(--d,0s)}\n.fv-step .fi{font-size:28px;line-height:1.15}\n.fv-step b{font-size:13.5px;line-height:1.3}\n.fv-step span{font-size:11.5px;color:var(--muted);line-height:1.35}\n.fv-step:last-child{background:color-mix(in srgb,var(--route) 15%,var(--surface));border-color:color-mix(in srgb,var(--route) 42%,transparent)}\n.fv-arr{flex:none;align-self:center;width:22px;text-align:center;color:var(--route);font-weight:700}\n.mapviz{border-radius:20px;background:var(--surface-2);padding:8px;display:flex;flex-direction:column;gap:6px}\n.mv-h{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:6px 8px 2px}\n.mv-row{display:grid;grid-template-columns:44px minmax(0,1fr) 22px minmax(0,1.25fr);align-items:center;gap:8px;background:var(--surface);border-radius:14px;padding:8px 12px 8px 8px;box-shadow:var(--shadow-s);animation:rise .5s var(--ease) both;animation-delay:var(--d,0s)}\n.mv-row .mi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:color-mix(in srgb,var(--route) 10%,var(--surface))}\n.mv-row .mk{font-weight:700;font-size:15px}\n.mv-row .eq{color:var(--faint);text-align:center;font-weight:700}\n.mv-row .mvv{font-size:14.5px;font-weight:700;color:var(--route)}\n.factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n.factor{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;animation:rise .5s var(--ease) both;animation-delay:var(--d,0s)}\n.factor .fi{font-size:19px}\n/* responses */\n.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px;padding:4px;background:var(--surface-2);border-radius:16px}\n.tab{flex:1 1 auto;border:0;background:transparent;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;color:var(--muted);transition:background .25s,color .25s,box-shadow .25s}\n.tab:hover{color:var(--ink)}\n.tab[aria-selected=\"true\"]{background:var(--surface);color:var(--route);box-shadow:var(--shadow-s)}\n.resp{display:flex;flex-direction:column;gap:16px;animation:swap .4s var(--ease) both}\n.resp h4{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}\n.go-resp{align-self:flex-start;border:0;background:var(--route);color:var(--on-route);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;transition:transform .25s var(--ease)}\n.go-resp:hover{transform:translateX(3px)}\n/* flow footer */\n.flow{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}\n.flow-h{font-size:11px;letter-spacing:.14em;color:var(--faint);font-weight:700;margin-bottom:10px}\n.flow-opts{display:flex;flex-direction:column;gap:8px}\n.go{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:12px 16px;transition:border-color .2s,transform .25s var(--ease),box-shadow .25s}\n.go:hover{border-color:var(--route);transform:translateX(3px);box-shadow:var(--shadow-s)}\n.go span{font-size:12.5px;color:var(--muted)}\n.go b{font-size:15px;display:flex;align-items:center;gap:8px}\n.go.main{background:var(--route);border-color:var(--route);color:var(--on-route)}\n.go.main span{color:var(--on-route);opacity:.8}\n.go-small{border:0;background:transparent;color:var(--muted);font-size:13px;padding:10px 0 0}\n.go-small:hover{color:var(--ink)}\n\n/* editor */\n.ed{display:flex;flex-direction:column;gap:14px;margin-top:18px}\n.ed label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:700}\n.ed input,.ed select,.ed textarea{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:9px 11px;font-size:14.5px;color:var(--ink);font-weight:400}\n.ed textarea{min-height:90px;resize:vertical;line-height:1.6}\n.ed .help{font-size:12px;color:var(--muted);line-height:1.9;background:var(--surface-2);border-radius:12px;padding:10px 12px}\n.ed .help code{background:var(--canvas);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-family:var(--font);color:var(--ink)}\n.ed-two{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}\n.ed-resp{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}\n.ed-row{display:flex;flex-wrap:wrap;gap:8px}\n.ed-note{font-size:13px;background:color-mix(in srgb,var(--route) 9%,var(--surface));border-radius:12px;padding:9px 12px}\n.danger{border:1px solid var(--rD);color:var(--rD);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}\n\n.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,20px);opacity:0;z-index:410;background:var(--ink);color:var(--canvas);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;pointer-events:none;transition:opacity .25s,transform .3s var(--ease);max-width:calc(100vw - 32px);text-align:center}\n.toast.show{opacity:1;transform:translate(-50%,0)}\n\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.wires.intro path{stroke-dasharray:none;stroke-dashoffset:0}}\n.chip.twin-h{border-color:var(--route);border-style:dashed;box-shadow:var(--shadow-m);opacity:1!important}\n\n[hidden]{display:none!important}\n.top{padding-left:8px;padding-right:8px}.stage{padding-left:4px;padding-right:4px}.lib{padding-left:8px;padding-right:8px}.banner{padding-left:8px;padding-right:8px}\n";</script>
+<script>var CALLMAP_CSS="/* Layout: left-to-right thinking map on a dotted board \u2014 tree on the left, four route lanes fanning right; scripts live only in the side panel */\n:host{\n  --bg:#ECEFF2; --canvas:#FFFFFF; --surface:#FFFFFF; --surface-2:#F4F6F8; --ink:#16202B; --muted:#5D6975; --faint:#8E99A4;\n  --line:#DCE2E7; --dot:#DCE1E6; --wire:#C2CBD3;\n  --ask:#4152C8; --ask-bg:#EDEFFC;\n  --rA:#2A8574; --rB:#3A6DB4; --rC:#8852A4; --rD:#BB7133;\n  --on-route:#FFFFFF;\n  --shadow-s:0 1px 2px rgba(22,32,43,.06),0 3px 10px rgba(22,32,43,.05);\n  --shadow-m:0 2px 6px rgba(22,32,43,.07),0 16px 34px rgba(22,32,43,.12);\n  --font:Arial,sans-serif;\n  --ease:cubic-bezier(.2,.8,.2,1);\n}\n@media (prefers-color-scheme:dark){:host(:not([data-theme=\"light\"])){\n  --bg:#0D1217; --canvas:#141B22; --surface:#1A222A; --surface-2:#1F2831; --ink:#E6EBF0; --muted:#A0ACB7; --faint:#75818C;\n  --line:#2A343E; --dot:#222C35; --wire:#3A4652; --ask:#A0AAFF; --ask-bg:#1F2648;\n  --rA:#5CC4AE; --rB:#7FA7E6; --rC:#C38DDC; --rD:#E5A66B; --on-route:#0D1217;\n  --shadow-s:0 1px 2px rgba(0,0,0,.4),0 3px 10px rgba(0,0,0,.25); --shadow-m:0 2px 6px rgba(0,0,0,.4),0 16px 34px rgba(0,0,0,.45); color-scheme:dark}}\n:host([data-theme=\"dark\"]){\n  --bg:#0D1217; --canvas:#141B22; --surface:#1A222A; --surface-2:#1F2831; --ink:#E6EBF0; --muted:#A0ACB7; --faint:#75818C;\n  --line:#2A343E; --dot:#222C35; --wire:#3A4652; --ask:#A0AAFF; --ask-bg:#1F2648;\n  --rA:#5CC4AE; --rB:#7FA7E6; --rC:#C38DDC; --rD:#E5A66B; --on-route:#0D1217;\n  --shadow-s:0 1px 2px rgba(0,0,0,.4),0 3px 10px rgba(0,0,0,.25); --shadow-m:0 2px 6px rgba(0,0,0,.4),0 16px 34px rgba(0,0,0,.45); color-scheme:dark}\n\n*{box-sizing:border-box}\n:host,button,input,select,textarea{font-family:var(--font)}\n:host{display:block;background:transparent;color:var(--ink);font-size:15px;line-height:1.6;margin:0;min-height:calc(100vh - 52px)}\nbutton,input,select,textarea{font-size:inherit;color:inherit}\nbutton{cursor:pointer}\n:focus-visible{outline:2px solid var(--ask);outline-offset:3px}\n.cm-app{transition:padding-right .4s var(--ease)}\n\n/* ---------- header ---------- */\n.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding:26px 24px 18px;max-width:1720px;margin:0 auto}\n.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:700;text-transform:uppercase}\n.top h1{font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.01em;text-wrap:balance}\n.top h1 em{font-style:normal;color:var(--faint);font-weight:400;margin-left:8px}\n.sub{margin:0;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}\n.sub .st{display:inline-flex;align-items:center;gap:6px;background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:3px 11px}\n.sub .st b{color:var(--ink)}\n.sub .arrow{color:var(--faint)}\n.right{display:flex;flex-direction:column;align-items:flex-end;gap:12px;min-width:0}\n.cm-lang{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;flex:none;align-self:flex-end}.cm-lang button{background:transparent;border:0;padding:5px 14px;font-size:12px;font-weight:700;line-height:1.4;color:var(--ink);cursor:pointer;font-family:inherit}.cm-lang button.cur{background:var(--ink);color:var(--canvas)}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);justify-content:flex-end}\n.legend span{display:inline-flex;align-items:center;gap:7px}\n.lg{display:inline-block;width:20px;height:13px;border-radius:5px}\n.lg-c{border:1.5px solid var(--ink);background:var(--surface);border-radius:999px}\n.lg-q{background:var(--ask-bg);border:1.5px solid var(--ask);border-radius:7px 7px 7px 2px}\n.lg-k{background:var(--surface);box-shadow:var(--shadow-s);border:1px solid var(--line)}\n.lg-n{background:var(--rD)}\n.lg-x{background:var(--ink);border-radius:999px}\n.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}\n.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}\n.btn:hover{border-color:var(--faint);transform:translateY(-1px)}\n.btn.on{background:var(--ink);color:var(--canvas);border-color:var(--ink)}\n.btn.primary{background:var(--ask);border-color:var(--ask);color:var(--on-route)}\n.dirty-note{font-size:12.5px;color:var(--rD);font-weight:700}\n.banner{max-width:1720px;margin:0 auto;padding:0 32px}\n.banner div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--rD);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px}\n\n/* ---------- board ---------- */\n.stage{max-width:1720px;margin:0 auto;padding:0 24px 28px}\n.board-scroll{overflow-x:auto;border-radius:30px;-webkit-overflow-scrolling:touch}\n.board{position:relative;min-width:1300px;background-color:var(--canvas);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:22px 22px;border-radius:30px;box-shadow:var(--shadow-s);padding:44px 22px 24px}\n.wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}\n.wires path{fill:none;stroke:var(--wire);stroke-width:1.8;stroke-linecap:round;transition:stroke .3s,stroke-width .3s,opacity .3s}\n.wires path.rt{stroke:var(--rc);opacity:.6}\n.wires path.hot{stroke:var(--rc,var(--ink));stroke-width:2.8;opacity:1}\n.board.focus .wires path:not(.hot){opacity:.25}\n.wires.intro path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s var(--ease) forwards;animation-delay:var(--d,0s)}\n@keyframes draw{to{stroke-dashoffset:0}}\n.grid{position:relative;z-index:1;display:grid;grid-template-columns:116px 104px 76px minmax(0,1fr);column-gap:30px;row-gap:22px;align-items:center}\n.cell{display:flex;align-items:center;min-width:0}\n\n/* shared node behaviour */\n.nd{position:relative;border:0;background:none;padding:0;text-align:left;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease),opacity .35s,border-color .25s,background .25s}\n.nd:hover{transform:translateY(-2px)}\n.board.focus .nd:not(.on-trail):not(.active):not(.ahead):not(.twin){opacity:.4}\n.board.focus .nd:hover{opacity:1}\n.reveal{animation:rise .6s var(--ease) both;animation-delay:var(--d,0s)}\n@keyframes rise{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}\n\n/* root */\n.n-root{width:100%;background:var(--ink);color:var(--canvas);border-radius:26px;padding:20px 12px 18px;box-shadow:0 0 0 7px color-mix(in srgb,var(--ink) 7%,transparent),var(--shadow-m);text-align:center}\n.n-root .eb{display:block;font-size:10px;letter-spacing:.2em;opacity:.6;font-weight:700}\n.n-root .lb{display:block;font-size:19px;font-weight:700;line-height:1.2;margin-top:6px}\n.n-root .hn{display:block;font-size:12px;opacity:.7;margin-top:6px}\n.n-root.active{box-shadow:0 0 0 4px var(--canvas),0 0 0 7px var(--ink),var(--shadow-m)}\n\n/* CSC question (speech bubble) */\n.n-q{width:100%;background:var(--ask-bg);border:1.5px solid color-mix(in srgb,var(--ask) 55%,transparent);border-radius:20px 20px 20px 6px;padding:12px 14px 13px;box-shadow:var(--shadow-s)}\n.n-q .eb{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.12em;color:var(--ask);font-weight:700}\n.n-q .lb{display:block;font-size:17px;font-weight:700;margin-top:3px}\n.n-q .hn{display:block;font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}\n.n-q:hover{box-shadow:var(--shadow-m)}\n.n-q.on-trail{border-color:var(--ask)}\n.n-q.active{border-color:var(--ask);box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--ask),var(--shadow-m)}\n\n/* customer answer (outlined pill) */\n.n-c{width:100%;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:999px;padding:10px 10px 11px;text-align:center;box-shadow:var(--shadow-s)}\n.n-c .eb{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--muted);font-weight:700}\n.n-c .lb{display:block;font-size:20px;font-weight:700;line-height:1.2}\n.n-c:hover{box-shadow:var(--shadow-m)}\n.n-c.on-trail,.n-c.active{border-color:var(--ink)}\n.n-c.active{box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--ink),var(--shadow-m)}\n\n/* lanes */\n.lane{position:relative;min-width:max-content;display:flex;align-items:center;min-height:100px;padding:22px 14px 16px 12px;border-radius:24px;background:color-mix(in srgb,var(--route) 6%,var(--canvas));border:1px solid color-mix(in srgb,var(--route) 18%,transparent);transition:background .35s,border-color .35s,box-shadow .35s}\n.lane:hover{border-color:color-mix(in srgb,var(--route) 38%,transparent)}\n.board.focus .lane:not(.lane-on){background:color-mix(in srgb,var(--route) 2%,var(--canvas))}\n.lane.lane-on{border-color:color-mix(in srgb,var(--route) 50%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--route) 8%,transparent)}\n.lane-id{position:absolute;top:-11px;left:18px;display:inline-flex;align-items:center;gap:8px;background:var(--route);color:var(--on-route);border-radius:999px;padding:3px 12px 3px 4px;font-size:12px;font-weight:700;letter-spacing:.02em;box-shadow:var(--shadow-s)}\n.lane-id b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--on-route) 25%,transparent);font-size:11px}\n\n/* leaf = customer's answer that opens the route */\n.n-leaf{flex:none;width:140px;background:var(--surface);border:1.5px solid var(--route);border-radius:20px;padding:10px 14px 11px;box-shadow:var(--shadow-s)}\n.n-leaf .eb{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--muted);font-weight:700}\n.n-leaf .lb{display:block;font-size:19px;font-weight:700;color:var(--route);line-height:1.25}\n.n-leaf .hn{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:4px;text-wrap:balance}\n.n-leaf:hover{box-shadow:var(--shadow-m)}\n.n-leaf.active{box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--route),var(--shadow-m)}\n\n/* connectors inside a lane */\n.link{flex:1 1 14px;min-width:12px;max-width:44px;height:2px;margin:0 3px;background:color-mix(in srgb,var(--route) 40%,transparent);position:relative;border-radius:2px;transition:background .3s}\n.link::after{content:\"\";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:6px solid color-mix(in srgb,var(--route) 55%,transparent);border-right:0}\n.link.hot{background:var(--route)}\n.link.hot::after{border-left-color:var(--route)}\n\n/* knowledge chips */\n.chip{flex:none;display:flex;align-items:center;gap:7px;max-width:148px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:7px 11px 7px 7px;box-shadow:var(--shadow-s)}\n.chip .ic{flex:none;width:30px;height:30px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:color-mix(in srgb,var(--route) 12%,var(--surface));transition:transform .3s var(--ease)}\n.chip .lb{font-size:13.5px;font-weight:700;line-height:1.25;word-break:keep-all;overflow-wrap:normal}\n.chip:hover{border-color:color-mix(in srgb,var(--route) 60%,transparent);box-shadow:var(--shadow-m)}\n.chip:hover .ic{transform:scale(1.08) rotate(-4deg)}\n.chip.on-trail{border-color:var(--route)}\n.chip.active{border-color:var(--route);box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--route),var(--shadow-m)}\n.chip.twin{border-color:var(--route);border-style:dashed}\n.chip.k-need{background:var(--route);border-color:var(--route);color:var(--on-route);padding:11px 16px 11px 10px;max-width:196px;box-shadow:0 0 0 6px color-mix(in srgb,var(--route) 14%,transparent),var(--shadow-m)}\n.chip.k-need .ic{width:40px;height:40px;font-size:21px;background:color-mix(in srgb,var(--on-route) 22%,transparent)}\n.chip.k-need .lb{font-size:18px}\n.chip.k-need .sm{display:block;font-size:11px;font-weight:400;opacity:.85;white-space:nowrap}\n.chip.k-need.active{box-shadow:0 0 0 3px var(--canvas),0 0 0 6px var(--route),var(--shadow-m)}\n.chip.k-closing{background:var(--ink);border-color:var(--ink);color:var(--canvas);border-radius:999px;padding-right:18px}\n.chip.k-closing .ic{background:color-mix(in srgb,var(--canvas) 16%,transparent);border-radius:50%}\n.chip.k-closing.active{box-shadow:0 0 0 3px var(--canvas),0 0 0 5.5px var(--ink),var(--shadow-m)}\n.chip.k-question{background:var(--ask-bg);border-color:color-mix(in srgb,var(--ask) 50%,transparent);border-radius:18px 18px 18px 6px}\n.shared{position:absolute;top:-9px;right:-6px;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--canvas);border:1px solid color-mix(in srgb,var(--route) 45%,transparent);color:var(--route);white-space:nowrap}\n.x-step{flex:none;margin-left:-10px;margin-right:2px;align-self:flex-start;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;line-height:1;position:relative;z-index:2}\n.add-step{flex:none;margin-left:10px;border:1.5px dashed var(--route);color:var(--route);background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700}\n\n.board-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:26px;font-size:12.5px;color:var(--muted)}\n.board-foot b{color:var(--ink)}\n\n/* library */\n.lib{max-width:1720px;margin:0 auto;padding:6px 24px 56px}\n.lib h2{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:700;margin:0 0 12px;text-transform:uppercase}\n.lib-row{display:flex;flex-wrap:wrap;gap:8px}\n.lib-chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px 6px 9px;font-size:13.5px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:transform .2s,box-shadow .2s}\n.lib-chip:hover{transform:translateY(-1px);box-shadow:var(--shadow-s)}\n.lib-chip small{color:var(--muted);font-size:11.5px;font-weight:400}\n.lib-new{border:1.5px dashed var(--ask);color:var(--ask);background:transparent}\n\n/* ---------- panel ---------- */\n.panel{--route:var(--ink);position:fixed;z-index:400;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--canvas);border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(10,20,30,.14);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 22px) 28px calc(env(safe-area-inset-bottom,0px) + 36px);transform:translateX(104%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s}\n.panel.show{transform:none;visibility:visible}\n.p-bar{position:absolute;left:0;right:0;top:0;height:4px;background:var(--route);transition:background .3s}\n@media (min-width:1000px){.cm-app.panel-open{padding-right:460px}}\n@media (max-width:760px){\n  .panel{top:auto;left:0;width:100%;max-height:88vh;border-left:0;border-radius:24px 24px 0 0;transform:translateY(104%)}\n  .top,.stage,.lib,.banner{padding-left:16px;padding-right:16px}\n  .right{align-items:flex-start}.legend,.actions{justify-content:flex-start}\n}\n.swap{animation:swap .45s var(--ease) both}\n@keyframes swap{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}\n.p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}\n.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;font-size:12px;color:var(--muted);min-width:0;padding-top:6px}\n.crumbs .lead{font-weight:700;letter-spacing:.1em;font-size:10.5px;margin-right:6px;color:var(--faint)}\n.crumb{border:0;background:transparent;padding:2px 6px;border-radius:7px;color:var(--muted);font-size:12px}\n.crumb:hover{background:var(--surface-2);color:var(--ink)}\n.crumb.cur{color:var(--route);font-weight:700;background:color-mix(in srgb,var(--route) 10%,transparent)}\n.sep{color:var(--faint);font-size:11px}\n.x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:15px;color:var(--muted);transition:transform .25s var(--ease),color .2s}\n.x:hover{transform:rotate(90deg);color:var(--ink)}\n.p-title{display:flex;align-items:center;gap:16px;margin:20px 0 4px}\n.p-ic{flex:none;width:60px;height:60px;border-radius:20px;display:grid;place-items:center;font-size:29px;background:color-mix(in srgb,var(--route) 12%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--route) 22%,transparent)}\n.p-title .kd{font-size:10.5px;letter-spacing:.14em;color:var(--route);font-weight:700}\n.p-title h2{margin:2px 0 0;font-size:26px;line-height:1.2;font-weight:700;text-wrap:balance;outline:none}\n.share{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:3px 10px}\n.sec{margin-top:26px}\n.sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.06em}\n.sec-h .em{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--surface-2)}\n.sec-h small{font-weight:400;color:var(--faint);letter-spacing:0;font-size:12px}\n.sec-h::after{content:\"\";flex:1;height:1px;background:var(--line)}\n/* \u4f1a\u95ee */\n.asks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;position:relative}\n.asks.many::before{content:\"\";position:absolute;left:11px;top:18px;bottom:18px;width:2px;background:color-mix(in srgb,var(--ask) 25%,transparent);border-radius:2px}\n.ask{position:relative;display:flex;gap:12px;align-items:flex-start}\n.ask .n{flex:none;position:relative;z-index:1;width:24px;height:24px;border-radius:50%;background:var(--ask);color:var(--on-route);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:12px;box-shadow:0 0 0 4px var(--canvas)}\n.bubble{position:relative;flex:1;min-width:0;background:var(--ask-bg);border-radius:20px 20px 20px 6px;padding:14px 16px 14px 40px}\n.bubble::before{content:\"\\201C\";position:absolute;left:13px;top:6px;font-size:40px;line-height:1;color:color-mix(in srgb,var(--ask) 45%,transparent);font-weight:700}\n.bubble p{margin:0;font-size:16.5px;line-height:1.7;color:var(--ink)}\n.copy{float:right;margin:-4px -6px 4px 10px;border:1px solid transparent;background:var(--canvas);border-radius:999px;font-size:11px;font-weight:700;padding:3px 10px;color:var(--muted);transition:color .2s,border-color .2s}\n.copy:hover{border-color:var(--line);color:var(--ink)}\n/* \u4f1a\u7b54 */\n.ans{display:flex;flex-direction:column;gap:10px}\n.say{position:relative;margin:0;padding:13px 16px 13px 40px;border-radius:6px 20px 20px 20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-s);font-size:15.5px;line-height:1.75}\n.say::before{content:\"\\201C\";position:absolute;left:13px;top:6px;font-size:38px;line-height:1;color:color-mix(in srgb,var(--route) 50%,transparent);font-weight:700}\n.plain{margin:6px 0 0;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700}\n.ans ul{margin:0;padding:12px 16px 12px 32px;background:var(--surface-2);border-radius:16px;font-size:14.5px}\n.tip{margin:0;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;background:var(--surface-2);border-radius:12px;padding:9px 12px}\n.tip::before{content:\"\u2726\";color:var(--route);font-size:11px;margin-top:2px}\n.notes{margin-top:16px;display:flex;flex-direction:column;gap:8px}\n/* visual blocks */\n.flowviz{display:flex;align-items:stretch;margin:2px 0 6px}\n.fv-step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 8px 12px;border-radius:18px;background:color-mix(in srgb,var(--route) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--route) 18%,transparent);animation:rise .5s var(--ease) both;animation-delay:var(--d,0s)}\n.fv-step .fi{font-size:28px;line-height:1.15}\n.fv-step b{font-size:13.5px;line-height:1.3}\n.fv-step span{font-size:11.5px;color:var(--muted);line-height:1.35}\n.fv-step:last-child{background:color-mix(in srgb,var(--route) 15%,var(--surface));border-color:color-mix(in srgb,var(--route) 42%,transparent)}\n.fv-arr{flex:none;align-self:center;width:22px;text-align:center;color:var(--route);font-weight:700}\n.mapviz{border-radius:20px;background:var(--surface-2);padding:8px;display:flex;flex-direction:column;gap:6px}\n.mv-h{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;padding:6px 8px 2px}\n.mv-row{display:grid;grid-template-columns:44px minmax(0,1fr) 22px minmax(0,1.25fr);align-items:center;gap:8px;background:var(--surface);border-radius:14px;padding:8px 12px 8px 8px;box-shadow:var(--shadow-s);animation:rise .5s var(--ease) both;animation-delay:var(--d,0s)}\n.mv-row .mi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:color-mix(in srgb,var(--route) 10%,var(--surface))}\n.mv-row .mk{font-weight:700;font-size:15px}\n.mv-row .eq{color:var(--faint);text-align:center;font-weight:700}\n.mv-row .mvv{font-size:14.5px;font-weight:700;color:var(--route)}\n.factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n.factor{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:700;animation:rise .5s var(--ease) both;animation-delay:var(--d,0s)}\n.factor .fi{font-size:19px}\n/* responses */\n.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px;padding:4px;background:var(--surface-2);border-radius:16px}\n.tab{flex:1 1 auto;border:0;background:transparent;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;color:var(--muted);transition:background .25s,color .25s,box-shadow .25s}\n.tab:hover{color:var(--ink)}\n.tab[aria-selected=\"true\"]{background:var(--surface);color:var(--route);box-shadow:var(--shadow-s)}\n.resp{display:flex;flex-direction:column;gap:16px;animation:swap .4s var(--ease) both}\n.resp h4{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em}\n.go-resp{align-self:flex-start;border:0;background:var(--route);color:var(--on-route);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;transition:transform .25s var(--ease)}\n.go-resp:hover{transform:translateX(3px)}\n/* flow footer */\n.flow{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}\n.flow-h{font-size:11px;letter-spacing:.14em;color:var(--faint);font-weight:700;margin-bottom:10px}\n.flow-opts{display:flex;flex-direction:column;gap:8px}\n.go{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:12px 16px;transition:border-color .2s,transform .25s var(--ease),box-shadow .25s}\n.go:hover{border-color:var(--route);transform:translateX(3px);box-shadow:var(--shadow-s)}\n.go span{font-size:12.5px;color:var(--muted)}\n.go b{font-size:15px;display:flex;align-items:center;gap:8px}\n.go.main{background:var(--route);border-color:var(--route);color:var(--on-route)}\n.go.main span{color:var(--on-route);opacity:.8}\n.go-small{border:0;background:transparent;color:var(--muted);font-size:13px;padding:10px 0 0}\n.go-small:hover{color:var(--ink)}\n\n/* editor */\n.ed{display:flex;flex-direction:column;gap:14px;margin-top:18px}\n.ed label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);font-weight:700}\n.ed input,.ed select,.ed textarea{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:9px 11px;font-size:14.5px;color:var(--ink);font-weight:400}\n.ed textarea{min-height:90px;resize:vertical;line-height:1.6}\n.ed .help{font-size:12px;color:var(--muted);line-height:1.9;background:var(--surface-2);border-radius:12px;padding:10px 12px}\n.ed .help code{background:var(--canvas);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-family:var(--font);color:var(--ink)}\n.ed-two{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}\n.ed-resp{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}\n.ed-row{display:flex;flex-wrap:wrap;gap:8px}\n.ed-note{font-size:13px;background:color-mix(in srgb,var(--route) 9%,var(--surface));border-radius:12px;padding:9px 12px}\n.danger{border:1px solid var(--rD);color:var(--rD);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}\n\n.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,20px);opacity:0;z-index:410;background:var(--ink);color:var(--canvas);border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;pointer-events:none;transition:opacity .25s,transform .3s var(--ease);max-width:calc(100vw - 32px);text-align:center}\n.toast.show{opacity:1;transform:translate(-50%,0)}\n\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.wires.intro path{stroke-dasharray:none;stroke-dashoffset:0}}\n.chip.twin-h{border-color:var(--route);border-style:dashed;box-shadow:var(--shadow-m);opacity:1!important}\n\n[hidden]{display:none!important}\n.top{padding-left:8px;padding-right:8px}.stage{padding-left:4px;padding-right:4px}.lib{padding-left:8px;padding-right:8px}.banner{padding-left:8px;padding-right:8px}\n";</script>
 <script>
 (function(){
 var HOST=document.getElementById('app-callmap');if(!HOST||HOST.shadowRoot)return;var ROOT=HOST.attachShadow({mode:'open'});var $=function(s,r){return (r||ROOT).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||ROOT).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var SAVED;
-try{SAVED=JSON.parse(document.getElementById('callmap-data').textContent)}catch(e){HOST.textContent='会问会答 Map 资料读取失败';return}
+try{SAVED=JSON.parse(document.getElementById('callmap-data').textContent)}catch(e){HOST.textContent='会问会答 Map 资料读取失败 / Could not load the Ask & Answer Map data';return}
 var STY=document.createElement('style');STY.textContent=CALLMAP_CSS;ROOT.appendChild(STY);
 function syncTheme(){var t=document.documentElement.getAttribute('data-theme');if(t)HOST.setAttribute('data-theme',t);else HOST.removeAttribute('data-theme')}syncTheme();try{new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var data=clone(SAVED);
+var BASE=clone(SAVED),EN_DATA={"paths": {"A": "Good + Did treatment", "B": "Good + No treatment", "C": "Not good + Did treatment", "D": "Not good + No treatment"}, "nodes": {"concern": {"label": "Has spots (Concern)", "hint": "Customer is bothered by her spots", "ask": [], "answer": "> Start here. Don't rush to introduce a treatment. First ask about her Status, to learn how her spots are doing now."}, "status": {"label": "Status", "hint": "How are your spots lately?", "ask": ["I'd like to ask, how have your spots been lately? Are they getting better?"], "answer": ""}, "good": {"label": "Good", "ask": ["Oh nice~ Did you do any treatment or anything before?"], "answer": ""}, "bad": {"label": "Not good", "ask": ["Have you done, or are you doing, any treatment?"], "answer": "> How Dr Jaye asks it: “Have you done, or are you doing, any treatment?”"}, "A_done": {"label": "Did treatment", "hint": "Worried about it turning dark after stopping?", "ask": ["Oh, you did treatment before. I'd like to ask, are you worried that after you stop the spot treatment, the spots will turn dark again or rebound?"], "answer": "", "nextWhen": "Customer says she is worried"}, "B_none": {"label": "No treatment", "hint": "Why do you feel the spots are better?", "ask": ["Oh, I see. So why do you feel your spots are better?"], "answer": "> Don't educate her right away. First listen to why she thinks her spots are better, then lead into the “skin ecosystem”.", "nextWhen": "After hearing her reason"}, "C_done": {"label": "Did treatment", "hint": "Did it meet your expectation?", "ask": ["Can I ask how your treatment is going? Did the result meet your expectation?"], "answer": "", "responses": [{"when": "Did not meet expectation", "ask": ["Oh, so if there is a chance now to really get your spots treated, would you like to know more?", "Oh, I see. Is it that after you stopped the treatment, your spots came back or turned dark again?"], "answer": "> Customer says “Yes, they turned dark after I stopped” → go to “Darkening / Rebound”"}, {"when": "Met expectation", "ask": ["Oh, that's great! May I know what treatment you are doing now? I actually want to learn from you."], "answer": "> Be genuinely curious about what she is doing. If she mentions that it turns dark after stopping, you can still lead into “Darkening / Rebound”."}], "nextWhen": "Customer says it turned dark after stopping"}, "D_none": {"label": "No treatment", "hint": "What is stopping you from acting?", "ask": ["Do you want to see your spots get better?", "Oh, I see. Actually you've had your spots for some time, right?", "I'd like to understand, what has been stopping you from really taking action?", "Is it because you worry about the results, the safety, or you just never had the time?"], "answer": "", "nextWhen": "After she tells you her real reason"}, "rebound": {"label": "Darkening / Rebound", "hint": "Not necessarily a Laser problem", "ask": [], "answer": "~ 🔄 It turned dark again | Customer's experience → ❓ Is it the Laser's fault? | Customer's doubt → 🌱 Not necessarily | Explain with a tree\n「A lot of people get darkening when they treat their spots.」\n「But darkening doesn't always mean the spot Laser is the problem.」\n> Key point: help the customer see that the problem is not necessarily the Laser. Then use the “tree analogy”."}, "tree": {"label": "Tree analogy", "hint": "Dead leaves · Scissors · Soil", "ask": [], "answer": "~ 🌳 A tree | Keeps growing dead leaves → ✂️ Cut with scissors | Cut, then they grow again → 🌱 The problem is the soil | Not necessarily the scissors\n「Say you planted a tree, and it keeps growing dead leaves.」\n「You take a pair of scissors and cut off the dead leaves. But after cutting, it still grows dead leaves. You cut again, and they grow again.」\n「At this point you may start to think: is it the scissors' fault?」\n「But actually it may not be the scissors. The real problem may be the soil, which is why the leaves always come out dead.」\n「Spot treatment is the same. We keep treating the spots, but they don't get better, or they turn dark again, and we easily think: is it the Laser's fault? But actually it may not be only the Laser.」\n\n✂️ Scissors = Laser\n🍂 Dead leaves = Spots / melanin\n🌱 Soil = The whole skin ecosystem"}, "eco": {"label": "Ecosystem", "hint": "Not just the surface melanin", "ask": [], "answer": "~ 👁️ Surface melanin | What the eyes see → 🌿 The whole skin | Surface + deeper layers\n「Treating spots can't be only about the melanin on the surface. We need to look at the whole skin, and not only the surface, but also the deeper layers of the skin.」\nThe deeper layers may have\n- 🔥 Chronic inflammation\n- ⏳ Ageing\n- 🩸 Abnormal / unhealthy tiny blood vessels\n- 🛡️ Damaged skin barrier\n- ➕ Other deep skin problems\n\n「All of these can make the spots keep forming, come back, or turn dark.」"}, "ai_soil": {"label": "AI Skin Analysis", "hint": "Find the soil problem", "ask": [], "answer": "~ 🔬 AI Skin Analysis | Find the soil problem → 🍂 Treat the dead leaves | Treat the spots → 🌱 Take care of the soil | Skin gets healthier and healthier\n「So you can come over first, and we'll do an AI Skin Analysis for you.」\n「We'll first find out what in your ‘soil’ is making you keep growing ‘dead leaves’.」\n「Besides removing the dead leaves for you, I also hope to take care of your whole soil, so your skin environment gets healthier and healthier.」\n「So we don't only look at your spots. We also want your whole skin ecosystem to be healthier and younger.」"}, "eco_b": {"label": "Skin ecosystem", "hint": "Can't see it ≠ no problem", "ask": [], "answer": "~ 👁️ The spots you see | Only part of the surface → 🌿 Skin ecosystem | Deep layers can't be seen\n「I'd like to share with you that the spots we see now are only the part we can see on the skin surface.」\n「Our skin is actually a whole ecosystem.」\n「If you've never had a real skin analysis, you wouldn't know what problems are happening in the deeper layers of your skin.」\nWhat the eyes can't see\n- 🔥 Chronic inflammation\n- 🩸 Abnormal blood vessels\n- 🛡️ Damaged skin barrier\n- ⏳ Ageing\n\n「All of these may be linked to your spots.」"}, "bt_b": {"label": "Blood Test", "hint": "No check, no way to know", "ask": [], "answer": "~ 🩸 Blood Test | See inside the body → 🔬 AI Skin Analysis | See deep in the skin\n🩸 Body = Blood Test\n🔬 Skin = AI Skin Analysis\n「It's just like our body. If you never do a Blood Test, you don't know what is happening inside your body, right?」\n「Skin is the same. We can't just look at the surface, see that the spots look lighter, and think the deeper skin has no problem.」"}, "ai_deep": {"label": "AI Skin Analysis", "hint": "Look at the deep skin first", "ask": [], "answer": "~ 🔬 AI Skin Analysis | See deep in the skin → 🔎 Understand the spots | Then decide what to do\n「So we'll first do an AI Skin Analysis for you, to see what is really going on in the deeper layers of your skin, and then understand what is going on with your spots.」"}, "need": {"label": "Key concern", "hint": "Find her real worry", "ask": [], "answer": "> Don't give the same answer no matter what the customer says. First listen to what she is really worried about, then answer based on her worry.", "responses": [{"when": "✨ Results", "ask": ["Can you tell me which part of the results you worry about? Are you afraid it won't work, or afraid it will turn dark?"], "answer": "「I understand. So we won't start with a treatment right away. We'll do an AI Skin Analysis first to find the real reason behind your spots, and then the doctor will plan based on your condition.」\n> Draft. You can change the wording to fit the situation."}, {"when": "🛡️ Safety", "ask": ["Which part do you worry about more? Is it the pain, hurting your skin, or side effects?"], "answer": "「I understand your worry. Here the doctor sees you personally, it's not a beauty salon. And the first step is only an AI Skin Analysis to understand your deep skin condition, and then the doctor decides the right way for you.」\n> Draft. You can change the wording to fit the situation."}, {"when": "⏰ Time", "ask": ["I see. Are weekdays or weekends usually better for you?"], "answer": "「Actually the first step is just coming over for an AI Skin Analysis, and we can fit your schedule.」\n> Draft. You can change the wording to fit the situation."}, {"when": "💭 Other", "ask": ["Can you share a bit more? What has kept you from deciding?"], "answer": "> Ask clearly for the real reason first, then answer. If you hear a new reason, you can add a new customer response here."}]}, "ai_safe": {"label": "AI Skin Analysis", "hint": "Check first, not treat straight away", "ask": [], "answer": "~ 🔬 Check first | AI Skin Analysis → 💉 Not treating straight away | Talk about treatment later\n「You can feel at ease about this. We don't start with a treatment straight away. We'll do an AI Skin Analysis for you first.」"}, "bt_d": {"label": "Blood Test", "hint": "Understand the deep skin first", "ask": [], "answer": "~ 🩸 Blood Test | See inside the body → 🔬 AI Skin Analysis | See deep in the skin\n🩸 Body = Blood Test\n🔬 Skin = AI Skin Analysis\n「It's just like doing a Blood Test for our body. Without a check, we can't know what is really happening inside.」\n「Skin is the same. We'll first understand what is really going on in your deeper skin.」"}, "custom": {"label": "Customised Treatment", "hint": "Doctor plans based on her condition", "ask": [], "answer": "~ 🔬 Understand the real condition | AI Skin Analysis → 🩺 Doctor's assessment | Looks at her skin → 🧬 Customised | A treatment that suits her\n「After we understand your real skin condition, the doctor will customise a treatment that suits your condition.」\n「Not everyone gets the exact same treatment.」\n「Our direction is to improve your overall skin problems, not only the spots you can see on the surface.」"}, "closing": {"label": "Closing", "hint": "Invite her to come", "ask": ["Would you like that?"], "answer": "> The full Closing script can be updated here later."}, "sanjianke": {"label": "Three Swords", "hint": "Content to be added", "ask": [], "answer": "> This card has no content yet. Tap “Edit content” to add the Three Swords “ask” and “answer”, then use “+ Add a step” to put it in the routes you need."}}};
+var LANG='zh';try{if(localStorage.getItem('callmap_lang')==='en')LANG='en'}catch(e){}
+function T(z,e){return LANG==='en'?e:z}
 var KIND={customer:'客户回答',question:'CSC 问',knowledge:'会答 · 解释',closing:'Closing',need:'找需求'};
+var KIND_EN={customer:'Customer answer',question:'CSC asks',knowledge:'Answer · explain',closing:'Closing',need:'Find the need'};
+function KL(k){return LANG==='en'?KIND_EN[k]:KIND[k]}
 var KICON={customer:'🙋',question:'💬',knowledge:'💡',closing:'🤝',need:'🎯'};
 var S={open:null,active:null,ctx:{},editing:false,dirty:false,resp:{},mode:'view',addPath:null,db:null,unlocked:false,canEdit:false,draft:null,intro:true,last:null};
 try{if(sessionStorage.getItem('callmap_admin')==='1')S.unlocked=true}catch(e){}
@@ -9281,23 +9476,30 @@ function ancestors(id){var p=idx().parent,out=[],c=id;while(c){out.unshift(c);c=
 function usage(id){return Object.keys(data.paths).filter(function(p){return data.paths[p].chain.indexOf(id)>-1})}
 function isModule(id){return !(id in idx().parent)}
 function trail(){var a=S.active,c=S.ctx;if(!a||!data.nodes[a])return [];if(c.path&&data.paths[c.path]){var p=data.paths[c.path],base=ancestors(p.node);return c.idx>=0?base.concat(p.chain.slice(0,c.idx+1)):base}if(!isModule(a))return ancestors(a);return [a]}
-function N(id){return data.nodes[id]||{label:'(已删除)',kind:'knowledge'}}
+function N(id){var r=data.nodes[id];if(!r)return {label:T('(已删除)','(deleted)'),kind:'knowledge'};
+  if(LANG==='en'&&!S.editing){var e=EN_DATA.nodes[id],b=BASE.nodes[id];
+    if(e&&b&&JSON.stringify(r)===JSON.stringify(b)){var o=Object.assign({},r,e);if(r.responses)o.responses=r.responses.map(function(x,i){return Object.assign({},x,(e.responses||[])[i])});return o}}
+  return r}
+function PN(p){var r=data.paths[p].name;if(LANG==='en'&&!S.editing&&EN_DATA.paths[p]&&BASE.paths[p]&&BASE.paths[p].name===r)return EN_DATA.paths[p];return r}
+function setLang(l){LANG=l==='en'?'en':'zh';try{localStorage.setItem('callmap_lang',LANG)}catch(e){}
+  var sc=window.scrollY,ps=$('#panel')?$('#panel').scrollTop:0;renderTop();renderMap();renderLib();renderPanel();var p2=$('#panel');if(p2)p2.scrollTop=ps;window.scrollTo(0,sc);var h=$('#panel h2');}
+
 function icon(id){var n=N(id);return n.icon||KICON[n.kind]||'💡'}
 function rvar(pid){var p=data.paths[pid];return 'var(--r'+((p&&p.color)||'A')+')'}
 
 /* ---------- shell ---------- */
-var APP=document.createElement('div');APP.className='cm-app';ROOT.appendChild(APP);APP.innerHTML='<div id="top"></div><div id="banner" class="banner"></div><main class="stage"><div class="board-scroll" id="boardScroll"><div class="board" id="board"></div></div></main><section class="lib" id="lib"></section><aside class="panel" id="panel" aria-label="会问会答内容"></aside><div class="toast" id="toast" role="status" aria-live="polite"></div>';
+var APP=document.createElement('div');APP.className='cm-app';ROOT.appendChild(APP);APP.innerHTML='<div id="top"></div><div id="banner" class="banner"></div><main class="stage"><div class="board-scroll" id="boardScroll"><div class="board" id="board"></div></div></main><section class="lib" id="lib"></section><aside class="panel" id="panel" aria-label="'+T('会问会答内容','Ask and answer content')+'"></aside><div class="toast" id="toast" role="status" aria-live="polite"></div>';
 
 function renderTop(){
   var a='';
   if(S.db){
-    a+='<button class="btn'+(S.editing?' on':'')+'" data-act="edit">'+(S.editing?'✓ 编辑模式中':'✎ 编辑内容')+'</button>';
-    if(S.dirty)a+='<span class="dirty-note">有未保存的修改</span><button class="btn" data-act="discard">放弃修改</button><button class="btn primary" data-act="save">保存</button>';
+    a+='<button class="btn'+(S.editing?' on':'')+'" data-act="edit">'+(S.editing?T('✓ 编辑模式中','✓ Editing mode'):T('✎ 编辑内容','✎ Edit content'))+'</button>';
+    if(S.dirty)a+='<span class="dirty-note">'+T('有未保存的修改','Unsaved changes')+'</span><button class="btn" data-act="discard">'+T('放弃修改','Discard changes')+'</button><button class="btn primary" data-act="save">'+T('保存','Save')+'</button>';
   }
-  $('#top').innerHTML='<header class="top"><div class="brand"><div class="eyebrow">UR KLINIK · CSC Training</div><h1>CSC Calling Thinking Map<em>会问 + 会答</em></h1>'+
-  '<p class="sub"><span class="st">客户说 <b>这个</b></span><span class="arrow">→</span><span class="st">💬 我 <b>问</b> 什么</span><span class="arrow">→</span><span class="st">客户 <b>回答</b></span><span class="arrow">→</span><span class="st">🧠 我 <b>答</b> 什么</span><span class="arrow">→</span><span class="st">下一步去 <b>哪里</b></span></p></div>'+
-  '<div class="right"><div class="legend"><span><i class="lg lg-c"></i>客户状态 / 回答</span><span><i class="lg lg-q"></i>CSC 会问</span><span><i class="lg lg-k"></i>会答 · 解释</span><span><i class="lg lg-n"></i>需求点</span><span><i class="lg lg-x"></i>Closing</span></div>'+(a?'<div class="actions">'+a+'</div>':'')+'</div></header>';
-  $('#banner').innerHTML=S.offline?'<div><span>'+esc(S.offline)+'</span></div>':S.draft&&S.canEdit?'<div><span>你上次有一些修改没保存成功。</span><button class="btn" data-act="restoreDraft">恢复那些修改</button><button class="btn" data-act="dropDraft">不要了</button></div>':'';
+  $('#top').innerHTML='<header class="top"><div class="brand"><div class="eyebrow">UR KLINIK · CSC Training</div><h1>CSC Calling Thinking Map<em>'+T('会问 + 会答','Ask + Answer')+'</em></h1>'+
+  '<p class="sub">'+(LANG==='en'?'<span class="st">Customer says <b>this</b></span><span class="arrow">→</span><span class="st">💬 What do I <b>ask</b></span><span class="arrow">→</span><span class="st">Customer <b>answers</b></span><span class="arrow">→</span><span class="st">🧠 What do I <b>reply</b></span><span class="arrow">→</span><span class="st">Where to <b>go next</b></span>':'<span class="st">客户说 <b>这个</b></span><span class="arrow">→</span><span class="st">💬 我 <b>问</b> 什么</span><span class="arrow">→</span><span class="st">客户 <b>回答</b></span><span class="arrow">→</span><span class="st">🧠 我 <b>答</b> 什么</span><span class="arrow">→</span><span class="st">下一步去 <b>哪里</b></span>')+'</p></div>'+
+  '<div class="right"><div class="cm-lang"><button type="button" data-lang="zh" class="'+(LANG==='zh'?'cur':'')+'">中文</button><button type="button" data-lang="en" class="'+(LANG==='en'?'cur':'')+'">EN</button></div><div class="legend"><span><i class="lg lg-c"></i>'+T('客户状态 / 回答','Customer status / answer')+'</span><span><i class="lg lg-q"></i>'+T('CSC 会问','CSC asks')+'</span><span><i class="lg lg-k"></i>'+T('会答 · 解释','Answer · explain')+'</span><span><i class="lg lg-n"></i>'+T('需求点','Key concern')+'</span><span><i class="lg lg-x"></i>Closing</span></div>'+(a?'<div class="actions">'+a+'</div>':'')+'</div></header>';
+  $('#banner').innerHTML=S.offline?'<div><span>'+esc(typeof S.offline==='function'?S.offline():S.offline)+'</span></div>':S.draft&&S.canEdit?'<div><span>'+T('你上次有一些修改没保存成功。','Some of your last changes were not saved.')+'</span><button class="btn" data-act="restoreDraft">'+T('恢复那些修改','Restore those changes')+'</button><button class="btn" data-act="dropDraft">'+T('不要了','No thanks')+'</button></div>':'';
 }
 
 /* ---------- map ---------- */
@@ -9308,17 +9510,17 @@ function layout(){var cells=[],row=0,leafCol=0;
   return {cells:cells,leafCol:leafCol}}
 function treeBtn(id,col,isRoot,tr){var n=N(id),act=S.active===id&&!(S.ctx.path),on=!act&&tr.indexOf(id)>-1;
   var cls=isRoot?'n-root':(n.kind==='question'?'n-q':'n-c');
-  var eb=isRoot?'START':(n.kind==='question'?'💬 CSC 问':'客户说');
+  var eb=isRoot?'START':(n.kind==='question'?T('💬 CSC 问','💬 CSC asks'):T('客户说','Customer says'));
   return '<button class="nd '+cls+(act?' active':'')+(on?' on-trail':'')+(S.intro?' reveal':'')+'" style="--d:'+(col*0.12)+'s" data-node="'+id+'" data-tid="'+id+'"><span class="eb">'+eb+'</span><span class="lb">'+esc(n.label)+'</span>'+(n.hint&&(isRoot||n.kind==='question')?'<span class="hn">'+esc(n.hint)+'</span>':'')+'</button>'}
 function laneHTML(pid,col){var p=data.paths[pid],c=S.ctx,inPath=c.path===pid&&S.active;
   var leafAct=inPath&&c.idx===-1&&S.active===p.node,leafOn=inPath&&c.idx>=0;var ln=N(p.node);var base=(col+1)*0.12;
-  var h='<span class="lane-id"><b>'+esc(pid)+'</b>'+esc(p.name)+'</span>'+
-  '<button class="nd n-leaf'+(leafAct?' active':'')+(leafOn?' on-trail':'')+(inPath&&!leafAct&&!leafOn?' ahead':'')+(S.intro?' reveal':'')+'" style="--d:'+base+'s" data-node="'+p.node+'" data-path="'+pid+'" data-idx="-1" data-leafnode="'+pid+'"><span class="eb">客户：</span><span class="lb">'+esc(ln.label)+'</span>'+(ln.hint?'<span class="hn">💬 '+esc(ln.hint)+'</span>':'')+'</button>';
+  var h='<span class="lane-id"><b>'+esc(pid)+'</b>'+esc(PN(pid))+'</span>'+
+  '<button class="nd n-leaf'+(leafAct?' active':'')+(leafOn?' on-trail':'')+(inPath&&!leafAct&&!leafOn?' ahead':'')+(S.intro?' reveal':'')+'" style="--d:'+base+'s" data-node="'+p.node+'" data-path="'+pid+'" data-idx="-1" data-leafnode="'+pid+'"><span class="eb">'+T('客户：','Customer:')+'</span><span class="lb">'+esc(ln.label)+'</span>'+(ln.hint?'<span class="hn">💬 '+esc(ln.hint)+'</span>':'')+'</button>';
   p.chain.forEach(function(id,i){var n=N(id);var act=inPath&&c.idx===i&&S.active===id,on=inPath&&c.idx>i,ahead=inPath&&c.idx<i,twin=!inPath&&S.active===id;
-    var sh=usage(id).length>1&&n.kind!=='closing'?'<span class="shared">共用</span>':'';
+    var sh=usage(id).length>1&&n.kind!=='closing'?'<span class="shared">'+T('共用','Shared')+'</span>':'';
     h+='<span class="link'+(inPath&&c.idx>=i?' hot':'')+'"></span><button class="nd chip k-'+n.kind+(act?' active':'')+(on?' on-trail':'')+(ahead?' ahead':'')+(twin?' twin':'')+(S.intro?' reveal':'')+'" style="--d:'+(base+0.1+i*0.07)+'s" data-node="'+id+'" data-path="'+pid+'" data-idx="'+i+'"><span class="ic">'+esc(icon(id))+'</span><span class="lb">'+esc(n.label)+(n.kind==='need'&&n.hint?'<span class="sm">'+esc(n.hint)+'</span>':'')+'</span>'+sh+'</button>';
-    if(S.editing)h+='<button class="x-step" data-act="removeStep" data-path="'+pid+'" data-idx="'+i+'" title="从路线移除" aria-label="从路线移除">×</button>'});
-  if(S.editing)h+='<button class="add-step" data-act="addStep" data-path="'+pid+'">+ 加一步</button>';
+    if(S.editing)h+='<button class="x-step" data-act="removeStep" data-path="'+pid+'" data-idx="'+i+'" title="'+T('从路线移除','Remove from route')+'" aria-label="'+T('从路线移除','Remove from route')+'">×</button>'});
+  if(S.editing)h+='<button class="add-step" data-act="addStep" data-path="'+pid+'">'+T('+ 加一步','+ Add a step')+'</button>';
   return h}
 var WIDTHS=[118,106,78];
 function renderMap(){var L=layout(),tr=trail();var cols=[];for(var i=0;i<L.leafCol;i++)cols.push((WIDTHS[i]||110)+'px');cols.push('minmax(0,1fr)');
@@ -9326,7 +9528,7 @@ function renderMap(){var L=layout(),tr=trail();var cols=[];for(var i=0;i<L.leafC
   L.cells.forEach(function(c){var gr='grid-row:'+c.r0+' / '+(c.r1+1)+';';
     if(c.lane){var on=S.active&&S.ctx.path===c.lane;h+='<div class="cell lane'+(on?' lane-on':'')+'" data-lane="'+c.lane+'" style="'+gr+'grid-column:'+(c.col+1)+' / -1;--route:'+rvar(c.lane)+'">'+laneHTML(c.lane,c.col)+'</div>'}
     else h+='<div class="cell" style="'+gr+'grid-column:'+(c.col+1)+'">'+treeBtn(c.id,c.col,c.id===data.tree.id,tr)+'</div>'});
-  h+='</div><div class="board-foot"><span>点任何节点 → 右边马上看到 <b>💬 会问</b> + <b>🧠 会答</b></span><span>标着「共用」的卡片，A 和 C 用同一套内容</span></div>';
+  h+='</div><div class="board-foot">'+(LANG==='en'?'<span>Tap any node → see <b>💬 Ask</b> + <b>🧠 Answer</b> on the right straight away</span><span>Cards marked \u201cShared\u201d use the same content in A and C</span>':'<span>点任何节点 → 右边马上看到 <b>💬 会问</b> + <b>🧠 会答</b></span><span>标着「共用」的卡片，A 和 C 用同一套内容</span>')+'</div>';
   var b=$('#board');b.className='board'+(S.active?' focus':'');b.innerHTML=h;drawWires()}
 function drawWires(){var b=$('#board'),svg=$('#wires');if(!b||!svg)return;var br=b.getBoundingClientRect();svg.setAttribute('width',b.offsetWidth);svg.setAttribute('height',b.offsetHeight);
   var tr=trail(),route=S.ctx.path?rvar(S.ctx.path):'var(--ink)',out='',k=0;
@@ -9339,8 +9541,8 @@ function drawWires(){var b=$('#board'),svg=$('#wires');if(!b||!svg)return;var br
       if(!ch.path)walk(ch)})})(data.tree);
   svg.innerHTML=out}
 function renderLib(){var ids=Object.keys(data.nodes).filter(isModule);
-  var h='<h2>全部卡片 · 点开就看</h2><div class="lib-row">'+ids.map(function(id){var n=N(id),u=usage(id).length;return '<button class="lib-chip" data-node="'+id+'"><span>'+esc(icon(id))+'</span>'+esc(n.label)+' <small>'+(u?'用在 '+u+' 条路线':'还没放进路线')+'</small></button>'}).join('');
-  if(S.editing)h+='<button class="lib-chip lib-new" data-act="newCard">+ 新卡片</button>';
+  var h='<h2>'+T('全部卡片 · 点开就看','All cards · tap to view')+'</h2><div class="lib-row">'+ids.map(function(id){var n=N(id),u=usage(id).length;return '<button class="lib-chip" data-node="'+id+'"><span>'+esc(icon(id))+'</span>'+esc(n.label)+' <small>'+(u?(LANG==='en'?'Used in '+u+(u>1?' routes':' route'):'用在 '+u+' 条路线'):T('还没放进路线','Not in any route yet'))+'</small></button>'}).join('');
+  if(S.editing)h+='<button class="lib-chip lib-new" data-act="newCard">'+T('+ 新卡片','+ New card')+'</button>';
   $('#lib').innerHTML=h+'</div>'}
 
 /* ---------- answer format → visuals ---------- */
@@ -9350,7 +9552,7 @@ function parseAnswer(t){var lines=String(t||'').split('\n'),main=[],tips=[],list
   function flush(){
     if(list.length){var allE=list.every(function(x){return EMO.test(x)});
       main.push(allE?'<div class="factors">'+list.map(function(x,i){var p=splitIcon(x);return '<div class="factor" style="--d:'+(i*0.06)+'s"><span class="fi">'+esc(p[0])+'</span>'+esc(p[1])+'</div>'}).join('')+'</div>':'<ul>'+list.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');list=[]}
-    if(pairs.length){main.push('<div class="mapviz"><div class="mv-h">一看就懂</div>'+pairs.map(function(p,i){var a=splitIcon(p[0]);return '<div class="mv-row" style="--d:'+(i*0.08)+'s"><span class="mi">'+esc(a[0]||'•')+'</span><span class="mk">'+esc(a[1])+'</span><span class="eq">=</span><span class="mvv">'+esc(p[1])+'</span></div>'}).join('')+'</div>');pairs=[]}}
+    if(pairs.length){main.push('<div class="mapviz"><div class="mv-h">'+T('一看就懂','Quick view')+'</div>'+pairs.map(function(p,i){var a=splitIcon(p[0]);return '<div class="mv-row" style="--d:'+(i*0.08)+'s"><span class="mi">'+esc(a[0]||'•')+'</span><span class="mk">'+esc(a[1])+'</span><span class="eq">=</span><span class="mvv">'+esc(p[1])+'</span></div>'}).join('')+'</div>');pairs=[]}}
   lines.forEach(function(l){var s=l.trim(),m;if(!s){flush();return}
     if(/^[-•]\s/.test(s)){if(pairs.length)flush();list.push(s.replace(/^[-•]\s*/,''));return}
     if(s.indexOf('~ ')===0){flush();var st=s.slice(2).split('→').map(function(x){return x.trim()}).filter(Boolean);
@@ -9361,7 +9563,7 @@ function parseAnswer(t){var lines=String(t||'').split('\n'),main=[],tips=[],list
     if(s[0]==='「'){var inner=s.slice(1);if(inner.slice(-1)==='」')inner=inner.slice(0,-1);main.push('<p class="say">'+esc(inner)+'</p>');return}
     main.push('<p class="plain">'+esc(s)+'</p>')});
   flush();return {main:main.join(''),tips:tips.join('')}}
-function asksList(lines){var many=lines.length>1;return '<ol class="asks'+(many?' many':'')+'">'+lines.map(function(l,i){return '<li class="ask">'+(many?'<span class="n">'+(i+1)+'</span>':'')+'<div class="bubble"><button class="copy" data-act="copy" data-text="'+esc(l)+'">复制</button><p>'+esc(l)+'</p></div></li>'}).join('')+'</ol>'}
+function asksList(lines){var many=lines.length>1;return '<ol class="asks'+(many?' many':'')+'">'+lines.map(function(l,i){return '<li class="ask">'+(many?'<span class="n">'+(i+1)+'</span>':'')+'<div class="bubble"><button class="copy" data-act="copy" data-text="'+esc(l)+'">'+T('复制','Copy')+'</button><p>'+esc(l)+'</p></div></li>'}).join('')+'</ol>'}
 function secH(em,t,small){return '<h3 class="sec-h"><span class="em">'+em+'</span>'+t+(small?' <small>'+small+'</small>':'')+'</h3>'}
 
 /* ---------- panel ---------- */
@@ -9369,57 +9571,57 @@ function ctxFor(x){var c=S.ctx;if(c.path&&data.paths[c.path]){var p=data.paths[c
 function goAttrs(id,c){return ' data-go="'+id+'" data-gpath="'+(c&&c.path||'')+'" data-gidx="'+(c&&c.idx!=null?c.idx:'')+'"'}
 function headHTML(title){var tr=trail();
   var cr=tr.map(function(x,i){var cur=i===tr.length-1;return '<button class="crumb'+(cur?' cur':'')+'"'+goAttrs(x,ctxFor(x))+'>'+esc(N(x).label)+'</button>'}).join('<span class="sep">›</span>');
-  return '<div class="p-bar"></div><div class="p-head"><div class="crumbs"><span class="lead">你在这里</span>'+(title||cr)+'</div><button class="x" data-act="close" aria-label="关闭">✕</button></div>'}
+  return '<div class="p-bar"></div><div class="p-head"><div class="crumbs"><span class="lead">'+T('你在这里','You are here')+'</span>'+(title||cr)+'</div><button class="x" data-act="close" aria-label="'+T('关闭','Close')+'">✕</button></div>'}
 function flowOpts(){var id=S.active,c=S.ctx,n=N(id),tn=treeNode(id),li=idx().leafOf,opts=[],h='',prev=null;
-  if(tn&&tn.children){h='客户怎么回答？选一个往下走';tn.children.forEach(function(ch){var nid=ch.path?data.paths[ch.path].node:ch.id;opts.push({id:nid,c:ch.path?{path:ch.path,idx:-1}:{},sub:'客户说「'+N(nid).label+'」',b:ch.path?ch.path+' · '+data.paths[ch.path].name:N(nid).label})})}
-  else if(li[id]){var p=data.paths[li[id]];h='下一步';if(p.chain[0])opts.push({id:p.chain[0],c:{path:li[id],idx:0},sub:n.nextWhen||'接下来',b:icon(p.chain[0])+' '+N(p.chain[0]).label,main:1})}
-  else if(c.path&&data.paths[c.path]){var ch=data.paths[c.path].chain,i=c.idx;h='情景 '+c.path+' · 第 '+(i+1)+' / '+ch.length+' 步';
-    if(ch[i+1])opts.push({id:ch[i+1],c:{path:c.path,idx:i+1},sub:'下一步',b:icon(ch[i+1])+' '+N(ch[i+1]).label,main:1});
-    prev=i>0?{id:ch[i-1],c:{path:c.path,idx:i-1},b:N(ch[i-1]).label}:{id:data.paths[c.path].node,c:{path:c.path,idx:-1},b:'情景 '+c.path+' 开头'}}
-  else{var u=usage(id);h=u.length?'在路线里看这张卡':'这张卡还没放进任何路线';u.forEach(function(p){opts.push({id:id,c:{path:p,idx:data.paths[p].chain.indexOf(id)},sub:'情景 '+p,b:data.paths[p].name})})}
+  if(tn&&tn.children){h=T('客户怎么回答？选一个往下走','How does the customer answer? Pick one to go on');tn.children.forEach(function(ch){var nid=ch.path?data.paths[ch.path].node:ch.id;opts.push({id:nid,c:ch.path?{path:ch.path,idx:-1}:{},sub:T('客户说「'+N(nid).label+'」','Customer says “'+N(nid).label+'”'),b:ch.path?ch.path+' · '+PN(ch.path):N(nid).label})})}
+  else if(li[id]){var p=data.paths[li[id]];h=T('下一步','Next step');if(p.chain[0])opts.push({id:p.chain[0],c:{path:li[id],idx:0},sub:n.nextWhen||T('接下来','Next'),b:icon(p.chain[0])+' '+N(p.chain[0]).label,main:1})}
+  else if(c.path&&data.paths[c.path]){var ch=data.paths[c.path].chain,i=c.idx;h=T('情景 '+c.path+' · 第 '+(i+1)+' / '+ch.length+' 步','Scenario '+c.path+' · Step '+(i+1)+' / '+ch.length);
+    if(ch[i+1])opts.push({id:ch[i+1],c:{path:c.path,idx:i+1},sub:T('下一步','Next step'),b:icon(ch[i+1])+' '+N(ch[i+1]).label,main:1});
+    prev=i>0?{id:ch[i-1],c:{path:c.path,idx:i-1},b:N(ch[i-1]).label}:{id:data.paths[c.path].node,c:{path:c.path,idx:-1},b:T('情景 '+c.path+' 开头','Start of scenario '+c.path)}}
+  else{var u=usage(id);h=u.length?T('在路线里看这张卡','See this card in a route'):T('这张卡还没放进任何路线','This card is not in any route yet');u.forEach(function(p){opts.push({id:id,c:{path:p,idx:data.paths[p].chain.indexOf(id)},sub:T('情景 '+p,'Scenario '+p),b:PN(p)})})}
   if(!opts.length&&!prev)return '';
-  return '<div class="flow"><div class="flow-h">'+esc(h)+'</div><div class="flow-opts">'+opts.map(function(o){return '<button class="go'+(o.main?' main':'')+'"'+goAttrs(o.id,o.c)+'><span>'+esc(o.sub)+'</span><b>'+esc(o.b)+' →</b></button>'}).join('')+'</div>'+(prev?'<button class="go-small"'+goAttrs(prev.id,prev.c)+'>← 上一步：'+esc(prev.b)+'</button>':'')+'</div>'}
-function titleHTML(id,kd){var n=N(id),u=usage(id);return '<div class="p-title"><span class="p-ic">'+esc(icon(id))+'</span><div><div class="kd">'+esc(kd||KIND[n.kind])+'</div><h2 tabindex="-1">'+esc(n.label)+'</h2>'+(u.length>1?'<span class="share">↔ 共用卡片 · '+u.map(function(p){return p+' '+esc(data.paths[p].name)}).join(' / ')+'</span>':'')+'</div></div>'}
+  return '<div class="flow"><div class="flow-h">'+esc(h)+'</div><div class="flow-opts">'+opts.map(function(o){return '<button class="go'+(o.main?' main':'')+'"'+goAttrs(o.id,o.c)+'><span>'+esc(o.sub)+'</span><b>'+esc(o.b)+' →</b></button>'}).join('')+'</div>'+(prev?'<button class="go-small"'+goAttrs(prev.id,prev.c)+'>'+T('← 上一步：','← Previous: ')+esc(prev.b)+'</button>':'')+'</div>'}
+function titleHTML(id,kd){var n=N(id),u=usage(id);return '<div class="p-title"><span class="p-ic">'+esc(icon(id))+'</span><div><div class="kd">'+esc(kd||KL(n.kind))+'</div><h2 tabindex="-1">'+esc(n.label)+'</h2>'+(u.length>1?'<span class="share">'+T('↔ 共用卡片 · ','↔ Shared card · ')+u.map(function(p){return p+' '+esc(PN(p))}).join(' / ')+'</span>':'')+'</div></div>'}
 function respHTML(id){var n=N(id),r=n.responses||[];if(!r.length)return '';var sel=Math.min(S.resp[id]||0,r.length-1),x=r[sel],a=parseAnswer(x.answer);
-  return '<section class="sec">'+secH('🙋','客户怎么回答？','按她真正的回答选')+'<div class="tabs" role="tablist">'+r.map(function(q,i){return '<button class="tab" role="tab" aria-selected="'+(i===sel)+'" data-act="respTab" data-i="'+i+'">'+esc(q.when)+'</button>'}).join('')+'</div>'+
-  '<div class="resp" role="tabpanel">'+((x.ask&&x.ask.length)?'<div><h4>💬 会问</h4>'+asksList(x.ask)+'</div>':'')+(a.main?'<div><h4>🧠 会答</h4><div class="ans">'+a.main+'</div></div>':'')+(a.tips?'<div class="notes" style="margin:0">'+a.tips+'</div>':'')+
-  (x.go&&data.nodes[x.go]?'<button class="go-resp"'+goAttrs(x.go,respCtx(x.go))+'>接下来 → '+esc(icon(x.go))+' '+esc(N(x.go).label)+'</button>':'')+'</div></section>'}
+  return '<section class="sec">'+secH('🙋',T('客户怎么回答？','How does the customer answer?'),T('按她真正的回答选','Pick based on her real answer'))+'<div class="tabs" role="tablist">'+r.map(function(q,i){return '<button class="tab" role="tab" aria-selected="'+(i===sel)+'" data-act="respTab" data-i="'+i+'">'+esc(q.when)+'</button>'}).join('')+'</div>'+
+  '<div class="resp" role="tabpanel">'+((x.ask&&x.ask.length)?'<div><h4>💬 '+T('会问','Ask')+'</h4>'+asksList(x.ask)+'</div>':'')+(a.main?'<div><h4>🧠 '+T('会答','Answer')+'</h4><div class="ans">'+a.main+'</div></div>':'')+(a.tips?'<div class="notes" style="margin:0">'+a.tips+'</div>':'')+
+  (x.go&&data.nodes[x.go]?'<button class="go-resp"'+goAttrs(x.go,respCtx(x.go))+'>'+T('接下来 → ','Next → ')+esc(icon(x.go))+' '+esc(N(x.go).label)+'</button>':'')+'</div></section>'}
 function viewHTML(){var id=S.active,n=N(id),a=parseAnswer(n.answer);
   var h=headHTML()+'<div class="pb">'+titleHTML(id);
-  if(n.ask&&n.ask.length)h+='<section class="sec">'+secH('💬','会问',n.ask.length>1?'按顺序问':'')+asksList(n.ask)+'</section>';
-  if(a.main)h+='<section class="sec">'+secH('🧠','会答')+'<div class="ans">'+a.main+'</div></section>';
+  if(n.ask&&n.ask.length)h+='<section class="sec">'+secH('💬',T('会问','Ask'),n.ask.length>1?T('按顺序问','ask in order'):'')+asksList(n.ask)+'</section>';
+  if(a.main)h+='<section class="sec">'+secH('🧠',T('会答','Answer'))+'<div class="ans">'+a.main+'</div></section>';
   h+=respHTML(id);
   if(a.tips)h+='<div class="notes">'+a.tips+'</div>';
-  if((!n.ask||!n.ask.length)&&!n.answer&&!(n.responses||[]).length)h+='<p class="tip" style="margin-top:20px">这张卡还没有内容。</p>';
+  if((!n.ask||!n.ask.length)&&!n.answer&&!(n.responses||[]).length)h+='<p class="tip" style="margin-top:20px">'+T('这张卡还没有内容。','This card has no content yet.')+'</p>';
   return h+flowOpts()+'</div>'}
 function respCtx(go){var c=S.ctx;if(c.path&&data.paths[c.path]){var i=data.paths[c.path].chain.indexOf(go);if(i>-1)return {path:c.path,idx:i}}var u=usage(go);return u.length?{path:u[0],idx:data.paths[u[0]].chain.indexOf(go)}:{}}
 
 function editHTML(){var id=S.active,n=N(id),u=usage(id),isLeaf=!!idx().leafOf[id],mod=isModule(id);
-  var opts=function(sel){return '<option value="">（不跳）</option>'+Object.keys(data.nodes).filter(isModule).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(N(k).label)+(N(k).hint?' — '+esc(N(k).hint):'')+'</option>'}).join('')};
-  var h=headHTML()+'<div class="pb">'+titleHTML(id,'编辑中 · 打字会马上更新地图，记得按「保存」');
-  if(u.length>1)h+='<div class="ed-note" style="margin-top:14px">这张卡共用在 '+u.join('、')+' 路线。改这里，几条路线会一起更新。</div>';
-  h+='<div class="ed"><div class="ed-two"><label>图标<input id="f-icon" data-f="icon" value="'+esc(n.icon||'')+'" placeholder="'+esc(KICON[n.kind])+'"></label><label>名称（地图上的字）<input id="f-label" data-f="label" value="'+esc(n.label)+'"></label></div>'+
-  '<label>地图小字（一句提示，可留空）<input id="f-hint" data-f="hint" value="'+esc(n.hint||'')+'"></label>'+
-  '<label>类型（决定样子）<select id="f-kind" data-f="kind">'+Object.keys(KIND).map(function(k){return '<option value="'+k+'"'+(k===n.kind?' selected':'')+'>'+KIND[k]+'</option>'}).join('')+'</select></label>'+
-  '<label>💬 会问（一行一句，按顺序）<textarea id="f-ask" data-f="ask" rows="3">'+esc((n.ask||[]).join('\n'))+'</textarea></label>'+
-  '<label>🧠 会答<textarea id="f-answer" data-f="answer" rows="8">'+esc(n.answer||'')+'</textarea></label>'+
-  '<div class="help">写法小提示：<br><code>「…」</code> 开头 = 对客户说的话<br><code>~ 🌳 树 | 小字 → ✂️ 剪刀 | 小字</code> = 流程图<br><code>🍂 枯叶 = 斑 / 黑色素</code> = 比喻对照卡<br><code>- 🔥 慢性发炎</code> = 因素格（不加图标就是普通列点）<br><code>&gt; </code> 开头 = 给 CSC 的小提醒</div>'+
-  (isLeaf?'<label>进入下一步的条件（例如：客户说会担心）<input id="f-next" data-f="nextWhen" value="'+esc(n.nextWhen||'')+'"></label>':'')+
-  '<div class="sec" style="margin-top:6px">'+secH('🙋','客户回应','客户可能怎么回答，每种怎么接')+'<div style="display:flex;flex-direction:column;gap:10px">'+
-  (n.responses||[]).map(function(r,i){return '<div class="ed-resp"><label>客户说<input id="f-rw'+i+'" data-f="r.when" data-i="'+i+'" value="'+esc(r.when)+'"></label><label>💬 会问（一行一句）<textarea id="f-ra'+i+'" data-f="r.ask" data-i="'+i+'" rows="2">'+esc((r.ask||[]).join('\n'))+'</textarea></label><label>🧠 会答<textarea id="f-rn'+i+'" data-f="r.answer" data-i="'+i+'" rows="3">'+esc(r.answer||'')+'</textarea></label><label>接着去哪张卡<select id="f-rg'+i+'" data-f="r.go" data-i="'+i+'">'+opts(r.go)+'</select></label><div><button class="danger" data-act="delResp" data-i="'+i+'">删掉这个回应</button></div></div>'}).join('')+
-  '<div><button class="btn" data-act="addResp">+ 加一个客户回应</button></div></div></div>';
+  var opts=function(sel){return '<option value="">'+T('（不跳）','(no jump)')+'</option>'+Object.keys(data.nodes).filter(isModule).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(N(k).label)+(N(k).hint?' — '+esc(N(k).hint):'')+'</option>'}).join('')};
+  var h=headHTML()+'<div class="pb">'+titleHTML(id,T('编辑中 · 打字会马上更新地图，记得按「保存」','Editing · typing updates the map straight away. Remember to press “Save”'));
+  if(u.length>1)h+='<div class="ed-note" style="margin-top:14px">'+T('这张卡共用在 '+u.join('、')+' 路线。改这里，几条路线会一起更新。','This card is shared by routes '+u.join(', ')+'. Changing it here updates all of them.')+'</div>';
+  h+='<div class="ed"><div class="ed-two"><label>'+T('图标','Icon')+'<input id="f-icon" data-f="icon" value="'+esc(n.icon||'')+'" placeholder="'+esc(KICON[n.kind])+'"></label><label>'+T('名称（地图上的字）','Name (the text on the map)')+'<input id="f-label" data-f="label" value="'+esc(n.label)+'"></label></div>'+
+  '<label>'+T('地图小字（一句提示，可留空）','Small text on the map (one short hint, can be empty)')+'<input id="f-hint" data-f="hint" value="'+esc(n.hint||'')+'"></label>'+
+  '<label>'+T('类型（决定样子）','Type (decides the look)')+'<select id="f-kind" data-f="kind">'+Object.keys(KIND).map(function(k){return '<option value="'+k+'"'+(k===n.kind?' selected':'')+'>'+KL(k)+'</option>'}).join('')+'</select></label>'+
+  '<label>💬 '+T('会问（一行一句，按顺序）','Ask (one sentence per line, in order)')+'<textarea id="f-ask" data-f="ask" rows="3">'+esc((n.ask||[]).join('\n'))+'</textarea></label>'+
+  '<label>🧠 '+T('会答','Answer')+'<textarea id="f-answer" data-f="answer" rows="8">'+esc(n.answer||'')+'</textarea></label>'+
+  '<div class="help">'+(LANG==='en'?'Writing tips:<br><code>「…」</code> at the start = what you say to the customer<br><code>~ 🌳 Tree | small text → ✂️ Scissors | small text</code> = flow diagram<br><code>🍂 Dead leaves = Spots / melanin</code> = comparison card<br><code>- 🔥 Chronic inflammation</code> = factor tile (no icon = normal bullet)<br><code>&gt; </code> at the start = a small reminder for CSC':'写法小提示：<br><code>「…」</code> 开头 = 对客户说的话<br><code>~ 🌳 树 | 小字 → ✂️ 剪刀 | 小字</code> = 流程图<br><code>🍂 枯叶 = 斑 / 黑色素</code> = 比喻对照卡<br><code>- 🔥 慢性发炎</code> = 因素格（不加图标就是普通列点）<br><code>&gt; </code> 开头 = 给 CSC 的小提醒')+'</div>'+
+  (isLeaf?'<label>'+T('进入下一步的条件（例如：客户说会担心）','Condition to go to the next step (e.g. customer says she is worried)')+'<input id="f-next" data-f="nextWhen" value="'+esc(n.nextWhen||'')+'"></label>':'')+
+  '<div class="sec" style="margin-top:6px">'+secH('🙋',T('客户回应','Customer responses'),T('客户可能怎么回答，每种怎么接','How the customer may answer, and how to reply to each'))+'<div style="display:flex;flex-direction:column;gap:10px">'+
+  (n.responses||[]).map(function(r,i){return '<div class="ed-resp"><label>'+T('客户说','Customer says')+'<input id="f-rw'+i+'" data-f="r.when" data-i="'+i+'" value="'+esc(r.when)+'"></label><label>💬 '+T('会问（一行一句）','Ask (one sentence per line)')+'<textarea id="f-ra'+i+'" data-f="r.ask" data-i="'+i+'" rows="2">'+esc((r.ask||[]).join('\n'))+'</textarea></label><label>🧠 '+T('会答','Answer')+'<textarea id="f-rn'+i+'" data-f="r.answer" data-i="'+i+'" rows="3">'+esc(r.answer||'')+'</textarea></label><label>'+T('接着去哪张卡','Then go to which card')+'<select id="f-rg'+i+'" data-f="r.go" data-i="'+i+'">'+opts(r.go)+'</select></label><div><button class="danger" data-act="delResp" data-i="'+i+'">'+T('删掉这个回应','Delete this response')+'</button></div></div>'}).join('')+
+  '<div><button class="btn" data-act="addResp">'+T('+ 加一个客户回应','+ Add a customer response')+'</button></div></div></div>';
   var c=S.ctx,row='';
-  if(c.path&&c.idx>=0)row+='<button class="danger" data-act="removeStep" data-path="'+c.path+'" data-idx="'+c.idx+'">从情景 '+c.path+' 移除这一步</button>';
-  if(mod&&!u.length)row+='<button class="danger" data-act="delCard">删除这张卡</button>';
+  if(c.path&&c.idx>=0)row+='<button class="danger" data-act="removeStep" data-path="'+c.path+'" data-idx="'+c.idx+'">'+T('从情景 '+c.path+' 移除这一步','Remove this step from scenario '+c.path)+'</button>';
+  if(mod&&!u.length)row+='<button class="danger" data-act="delCard">'+T('删除这张卡','Delete this card')+'</button>';
   if(row)h+='<div class="ed-row">'+row+'</div>';
   return h+'</div></div>'}
 function addHTML(){var pid=S.addPath,p=data.paths[pid],ch=p.chain;var def=ch.length&&N(ch[ch.length-1]).kind==='closing'?ch.length-1:ch.length;
-  var pos=ch.map(function(id,i){return '<option value="'+i+'"'+(i===def?' selected':'')+'>放在「'+esc(N(id).label)+'」之前</option>'}).join('')+'<option value="'+ch.length+'"'+(def===ch.length?' selected':'')+'>放在最后</option>';
-  return headHTML('情景 '+esc(pid)+' · '+esc(p.name))+'<div class="pb"><div class="p-title"><span class="p-ic">＋</span><div><div class="kd">情景 '+esc(pid)+'</div><h2 tabindex="-1">加一步</h2></div></div><div class="ed">'+
-  '<label>放在哪里<select id="a-pos">'+pos+'</select></label>'+
-  '<div class="ed-resp"><label>用现有的卡片（可以共用）<select id="a-pick">'+Object.keys(data.nodes).filter(isModule).map(function(k){return '<option value="'+k+'">'+esc(icon(k))+' '+esc(N(k).label)+(N(k).hint?' — '+esc(N(k).hint):'')+'</option>'}).join('')+'</select></label><div><button class="btn primary" data-act="insertStep">加进路线</button></div></div>'+
-  '<div class="ed-resp"><label>或者建一张新卡片<input id="a-label" placeholder="例如：价钱"></label><label>类型<select id="a-kind">'+Object.keys(KIND).map(function(k){return '<option value="'+k+'"'+(k==='knowledge'?' selected':'')+'>'+KIND[k]+'</option>'}).join('')+'</select></label><div><button class="btn primary" data-act="createStep">建立并加进路线</button></div></div></div></div>'}
-function loginHTML(){return '<div class="p-bar"></div><div class="p-head"><div class="crumbs"><span class="lead">编辑内容</span></div><button class="x" data-act="close" aria-label="关闭">✕</button></div><div class="pb"><div class="p-title"><span class="p-ic">🔒</span><div><div class="kd">只有管理员可以改</div><h2 tabindex="-1">输入 Admin 密码</h2></div></div><div class="ed"><label>跟 Performance Dashboard 的 Admin 密码一样<input type="password" id="cm-pw" autocomplete="current-password"></label><p class="tip" id="cm-lerr" hidden></p><div><button class="btn primary" data-act="login">进入编辑</button></div></div></div>'}
+  var pos=ch.map(function(id,i){return '<option value="'+i+'"'+(i===def?' selected':'')+'>'+T('放在「'+N(id).label+'」之前','Put before “'+N(id).label+'”')+'</option>'}).join('')+'<option value="'+ch.length+'"'+(def===ch.length?' selected':'')+'>'+T('放在最后','Put at the end')+'</option>';
+  return headHTML(T('情景 ','Scenario ')+esc(pid)+' · '+esc(PN(pid)))+'<div class="pb"><div class="p-title"><span class="p-ic">＋</span><div><div class="kd">'+T('情景 ','Scenario ')+esc(pid)+'</div><h2 tabindex="-1">'+T('加一步','Add a step')+'</h2></div></div><div class="ed">'+
+  '<label>'+T('放在哪里','Where to put it')+'<select id="a-pos">'+pos+'</select></label>'+
+  '<div class="ed-resp"><label>'+T('用现有的卡片（可以共用）','Use an existing card (can be shared)')+'<select id="a-pick">'+Object.keys(data.nodes).filter(isModule).map(function(k){return '<option value="'+k+'">'+esc(icon(k))+' '+esc(N(k).label)+(N(k).hint?' — '+esc(N(k).hint):'')+'</option>'}).join('')+'</select></label><div><button class="btn primary" data-act="insertStep">'+T('加进路线','Add to route')+'</button></div></div>'+
+  '<div class="ed-resp"><label>'+T('或者建一张新卡片','Or create a new card')+'<input id="a-label" placeholder="'+T('例如：价钱','e.g. Price')+'"></label><label>'+T('类型','Type')+'<select id="a-kind">'+Object.keys(KIND).map(function(k){return '<option value="'+k+'"'+(k==='knowledge'?' selected':'')+'>'+KL(k)+'</option>'}).join('')+'</select></label><div><button class="btn primary" data-act="createStep">'+T('建立并加进路线','Create and add to route')+'</button></div></div></div></div>'}
+function loginHTML(){return '<div class="p-bar"></div><div class="p-head"><div class="crumbs"><span class="lead">'+T('编辑内容','Edit content')+'</span></div><button class="x" data-act="close" aria-label="'+T('关闭','Close')+'">✕</button></div><div class="pb"><div class="p-title"><span class="p-ic">🔒</span><div><div class="kd">'+T('只有管理员可以改','Only admins can edit')+'</div><h2 tabindex="-1">'+T('输入 Admin 密码','Enter the Admin password')+'</h2></div></div><div class="ed"><label>'+T('跟 Performance Dashboard 的 Admin 密码一样','Same as the Admin password of the Performance Dashboard')+'<input type="password" id="cm-pw" autocomplete="current-password"></label><p class="tip" id="cm-lerr" hidden></p><div><button class="btn primary" data-act="login">'+T('进入编辑','Start editing')+'</button></div></div></div>'}
 function renderPanel(focus){var el=$('#panel');
   if(S.mode!=='add'&&S.mode!=='login'&&(!S.active||!data.nodes[S.active])){el.classList.remove('show');APP.classList.remove('panel-open');S.last=null;return}
   var key=S.mode+'|'+S.active+'|'+(S.ctx.path||'')+'|'+S.ctx.idx+'|'+S.editing;
@@ -9439,31 +9641,32 @@ var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show
 function newId(){return 'n'+Date.now().toString(36)+Math.floor(Math.random()*99)}
 
 ROOT.addEventListener('click',function(e){
+  var lb=e.target.closest('[data-lang]');if(lb){setLang(lb.dataset.lang);return}
   var t=e.target.closest('[data-node],[data-go],[data-act]');if(!t)return;
-  if(t.dataset.act==='copy'){var txt=t.dataset.text;try{navigator.clipboard.writeText(txt).then(function(){t.textContent='已复制 ✓';setTimeout(function(){t.textContent='复制'},1400)},function(){selectText(t)})}catch(err){selectText(t)}return}
+  if(t.dataset.act==='copy'){var txt=t.dataset.text;try{navigator.clipboard.writeText(txt).then(function(){t.textContent=T('已复制 ✓','Copied ✓');setTimeout(function(){t.textContent=T('复制','Copy')},1400)},function(){selectText(t)})}catch(err){selectText(t)}return}
   if(t.dataset.node){var c=t.dataset.path?{path:t.dataset.path,idx:+t.dataset.idx}:{};if(!c.path){var l=idx().leafOf[t.dataset.node];if(l)c={path:l,idx:-1}}openNode(t.dataset.node,c);return}
   if(t.dataset.go){openNode(t.dataset.go,t.dataset.gpath?{path:t.dataset.gpath,idx:t.dataset.gidx===''?-1:+t.dataset.gidx}:{});return}
   var a=t.dataset.act,n=data.nodes[S.active];stopIntro();
   if(a==='close')closePanel();
   else if(a==='edit'&&!S.unlocked&&!S.editing){S.mode='login';S.active=null;renderPanel(true);var pw=$('#cm-pw');if(pw)setTimeout(function(){pw.focus()},300)}
   else if(a==='login')login();
-  else if(a==='edit'){S.editing=!S.editing;if(S.mode==='add'&&!S.editing)closePanel();renderTop();renderMap();renderLib();renderPanel();if(S.editing&&!S.active)toast('点任何节点，就可以改它的内容')}
+  else if(a==='edit'){S.editing=!S.editing;if(S.mode==='add'&&!S.editing)closePanel();renderTop();renderMap();renderLib();renderPanel();if(S.editing&&!S.active)toast(T('点任何节点，就可以改它的内容','Tap any node to edit its content'))}
   else if(a==='respTab'){S.resp[S.active]=+t.dataset.i;renderPanel()}
-  else if(a==='addResp'&&n){n.responses=(n.responses||[]).concat([{when:'新的回应',ask:[],answer:''}]);dirty();renderPanel()}
+  else if(a==='addResp'&&n){n.responses=(n.responses||[]).concat([{when:T('新的回应','New response'),ask:[],answer:''}]);dirty();renderPanel()}
   else if(a==='delResp'&&n){n.responses.splice(+t.dataset.i,1);dirty();renderPanel()}
-  else if(a==='removeStep'){var pp=data.paths[t.dataset.path],i=+t.dataset.idx;var gone=pp.chain.splice(i,1)[0];dirty();if(S.ctx.path===t.dataset.path&&S.ctx.idx===i)closePanel();else{renderMap();renderPanel()}renderLib();toast('已移除「'+N(gone).label+'」。按「放弃修改」可以还原')}
+  else if(a==='removeStep'){var pp=data.paths[t.dataset.path],i=+t.dataset.idx;var gone=pp.chain.splice(i,1)[0];dirty();if(S.ctx.path===t.dataset.path&&S.ctx.idx===i)closePanel();else{renderMap();renderPanel()}renderLib();toast(T('已移除「'+N(gone).label+'」。按「放弃修改」可以还原','Removed “'+N(gone).label+'”. Press “Discard changes” to undo'))}
   else if(a==='addStep'){S.mode='add';S.addPath=t.dataset.path;S.active=null;renderMap();renderPanel(true)}
   else if(a==='insertStep'||a==='createStep'){var pid=S.addPath,pos=+$('#a-pos').value,id;
-    if(a==='insertStep')id=$('#a-pick').value;else{var lb=$('#a-label').value.trim();if(!lb){toast('先写新卡片的名称');return}id=newId();data.nodes[id]={label:lb,hint:'',kind:$('#a-kind').value,ask:[],answer:''}}
+    if(a==='insertStep')id=$('#a-pick').value;else{var lb=$('#a-label').value.trim();if(!lb){toast(T('先写新卡片的名称','Please type a name for the new card first'));return}id=newId();data.nodes[id]={label:lb,hint:'',kind:$('#a-kind').value,ask:[],answer:''}}
     data.paths[pid].chain.splice(pos,0,id);dirty();renderLib();openNode(id,{path:pid,idx:pos})}
-  else if(a==='newCard'){var nid=newId();data.nodes[nid]={label:'新卡片',hint:'',kind:'knowledge',ask:[],answer:''};dirty();renderLib();openNode(nid,{})}
+  else if(a==='newCard'){var nid=newId();data.nodes[nid]={label:T('新卡片','New card'),hint:'',kind:'knowledge',ask:[],answer:''};dirty();renderLib();openNode(nid,{})}
   else if(a==='delCard'){delete data.nodes[S.active];dirty();closePanel();renderLib()}
-  else if(a==='discard'){data=clone(SAVED);S.dirty=false;S.resp={};if(S.active&&!data.nodes[S.active])S.active=null;S.mode='view';renderTop();renderMap();renderLib();renderPanel();toast('已还原到上次保存的版本')}
+  else if(a==='discard'){data=clone(SAVED);S.dirty=false;S.resp={};if(S.active&&!data.nodes[S.active])S.active=null;S.mode='view';renderTop();renderMap();renderLib();renderPanel();toast(T('已还原到上次保存的版本','Restored to the last saved version'))}
   else if(a==='save')save();
-  else if(a==='restoreDraft'){try{data=JSON.parse(S.draft);S.dirty=true;S.editing=true}catch(err){}S.draft=null;try{sessionStorage.removeItem('cscmap-draft')}catch(err){}renderTop();renderMap();renderLib();renderPanel();toast('已恢复。确认后按「保存」')}
+  else if(a==='restoreDraft'){try{data=JSON.parse(S.draft);S.dirty=true;S.editing=true}catch(err){}S.draft=null;try{sessionStorage.removeItem('cscmap-draft')}catch(err){}renderTop();renderMap();renderLib();renderPanel();toast(T('已恢复。确认后按「保存」','Restored. Press “Save” after checking'))}
   else if(a==='dropDraft'){S.draft=null;try{sessionStorage.removeItem('cscmap-draft')}catch(err){}renderTop()}
 });
-function selectText(btn){var p=btn.parentNode.querySelector('p');if(!p)return;var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);toast('文字已选好，可以直接复制')}
+function selectText(btn){var p=btn.parentNode.querySelector('p');if(!p)return;var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);toast(T('文字已选好，可以直接复制','Text selected. You can copy it now'))}
 ROOT.addEventListener('mouseover',function(e){var c=e.target.closest&&e.target.closest('.chip');$$('.chip.twin-h').forEach(function(x){if(!c||x.dataset.node!==c.dataset.node)x.classList.remove('twin-h')});if(!c)return;$$('#board .chip[data-node="'+c.dataset.node+'"]').forEach(function(x){if(x!==c)x.classList.add('twin-h')})});
 ROOT.addEventListener('input',function(e){var el=e.target,f=el.dataset&&el.dataset.f;if(!f)return;var n=data.nodes[S.active];if(!n)return;var v=el.value;
   var lines=function(x){return x.split('\n').map(function(s){return s.trim()}).filter(Boolean)};
@@ -9478,23 +9681,23 @@ window.addEventListener('beforeunload',function(e){if(S.dirty){e.preventDefault(
 
 /* ---------- Firebase: load, admin login, save ---------- */
 var DOC_PATH='callMap/main';
-function fbErr(err){var c=err&&err.code;return c==='permission-denied'?'Firebase 不让存取 callMap（要在 Firestore Rules 加 callMap 的权限）':'连不上 Firebase，请检查网络后再试'}
+function fbErr(err){var c=err&&err.code;return c==='permission-denied'?T('Firebase 不让存取 callMap（要在 Firestore Rules 加 callMap 的权限）','Firebase does not allow access to callMap (add callMap permission in Firestore Rules)'):T('连不上 Firebase，请检查网络后再试','Cannot connect to Firebase. Please check your internet and try again')}
 async function sha(text){var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
 async function login(){var pw=$('#cm-pw'),er=$('#cm-lerr');if(!pw||!S.db)return;
   try{var snap=await S.db.doc('meta/config').get();var h=snap.exists&&snap.data().adminPasswordHash;
-    if(h&&h===await sha(pw.value)){S.unlocked=true;try{sessionStorage.setItem('callmap_admin','1')}catch(e){}S.editing=true;S.mode='view';S.active=null;renderTop();renderMap();renderLib();renderPanel();toast('已进入编辑模式。点任何节点就可以改')}
-    else{er.hidden=false;er.textContent=h?'密码不对，请再试一次':'还没设定 Admin 密码，请先去 Performance Dashboard 设定'}}
+    if(h&&h===await sha(pw.value)){S.unlocked=true;try{sessionStorage.setItem('callmap_admin','1')}catch(e){}S.editing=true;S.mode='view';S.active=null;renderTop();renderMap();renderLib();renderPanel();toast(T('已进入编辑模式。点任何节点就可以改','Editing mode on. Tap any node to edit'))}
+    else{er.hidden=false;er.textContent=h?T('密码不对，请再试一次','Wrong password, please try again'):T('还没设定 Admin 密码，请先去 Performance Dashboard 设定','No Admin password has been set. Please set it in the Performance Dashboard first')}}
   catch(err){er.hidden=false;er.textContent=fbErr(err)}}
 var saving=false;
-function save(){if(saving)return;if(!S.db){toast('还没连上 Firebase，等一下再按');return}saving=true;toast('保存中…');
+function save(){if(saving)return;if(!S.db){toast(T('还没连上 Firebase，等一下再按','Not connected to Firebase yet. Please try again in a moment'));return}saving=true;toast(T('保存中…','Saving…'));
   var payload=JSON.stringify(data);
-  S.db.doc(DOC_PATH).set({json:payload,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){SAVED=JSON.parse(payload);S.dirty=false;saving=false;renderTop();toast('已保存 ✓ 全部 CSC 都会看到新内容')},function(err){saving=false;toast(fbErr(err))})}
-function applyRemote(json){try{var d=JSON.parse(json);SAVED=d;if(!S.dirty){data=clone(d);if(S.active&&!data.nodes[S.active]){S.active=null;S.mode='view'}renderMap();renderLib();if(S.mode!=='login')renderPanel()}else toast('有人刚更新了内容。你按「保存」会盖过去')}catch(e){}}
+  S.db.doc(DOC_PATH).set({json:payload,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).then(function(){SAVED=JSON.parse(payload);S.dirty=false;saving=false;renderTop();toast(T('已保存 ✓ 全部 CSC 都会看到新内容','Saved ✓ All CSC will see the new content'))},function(err){saving=false;toast(fbErr(err))})}
+function applyRemote(json){try{var d=JSON.parse(json);SAVED=d;if(!S.dirty){data=clone(d);if(S.active&&!data.nodes[S.active]){S.active=null;S.mode='view'}renderMap();renderLib();if(S.mode!=='login')renderPanel()}else toast(T('有人刚更新了内容。你按「保存」会盖过去','Someone just updated the content. Pressing “Save” will overwrite it'))}catch(e){}}
 function connect(){var tries=0;(function wait(){tries++;
   var ok=window.firebase&&firebase.apps&&firebase.apps.some(function(a){return a.name==='[DEFAULT]'})&&firebase.auth&&firebase.auth().currentUser;
-  if(!ok){if(tries<120)return setTimeout(wait,500);S.offline='连不上 Firebase，现在显示的是内建内容（不能保存）。';renderTop();return}
+  if(!ok){if(tries<120)return setTimeout(wait,500);S.offline=function(){return T('连不上 Firebase，现在显示的是内建内容（不能保存）。','Cannot connect to Firebase. Showing the built-in content (cannot save).')};renderTop();return}
   S.db=firebase.firestore();S.offline=null;renderTop();
-  S.db.doc(DOC_PATH).onSnapshot(function(snap){if(snap.exists&&snap.data().json)applyRemote(snap.data().json)},function(err){S.offline=fbErr(err)+'。现在显示的是内建内容。';renderTop()})})()}
+  S.db.doc(DOC_PATH).onSnapshot(function(snap){if(snap.exists&&snap.data().json)applyRemote(snap.data().json)},function(err){S.offline=function(){return fbErr(err)+T('。现在显示的是内建内容。','. Showing the built-in content.')};renderTop()})})()}
 
 /* ---------- boot ---------- */
 renderTop();renderMap();renderLib();
